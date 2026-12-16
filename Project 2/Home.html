@@ -99,7 +99,7 @@
       ['信封','envelope','.................','.................','.................','.xxxxxxxxxxxxxxx.','.xwwwwwwwwwwwwwx.','.xxwwwppwppwwwxx.','.xwxwphhhhhpwxwx.','.xwwxphhhhhpxwwx.','.xwwwxphhhpxwwwx.','.xwwwwxphpxwwwwx.','.xwwwxwxpxwxwwwx.','.xwwxwwwwwwwxwwx.','.xxxxxxxxxxxxxxx.']
     ]
     const icons=art.map(rows=>'<svg aria-hidden="true" viewBox="0 0 17 15" shape-rendering="crispEdges">'+rows.slice(2).map((line,y)=>[...line].map((v,x)=>v==='.'?'':'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+({x:'#462e56',w:'#fffcdd',b:'#76ccec',o:'#c27336',p:'#b72f68',h:'#ff759d',g:'#318858',y:'#ffcc45'})[v]+'"/>').join('')).join('')+'</svg>')
-    const projects=[['另一场绽放','In Another Bloom','ai-anime'],['找到 FindIt','FindIt','findit'],['爱奇艺','iQIYI','channels']]
+    const projects=[['UI/UX界面展示','UI/UX Showcase','ssense'],['vibe coding探索','Vibe Coding Explorations','findit'],['海外社媒内容运营','International Social Media Content Operations','channels']]
     let deck,open=[],found=[],timer,tries=0,zh=true
     const t=(a,b)=>zh?a:b
     function paint(){
