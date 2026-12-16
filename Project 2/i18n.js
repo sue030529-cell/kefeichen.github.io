@@ -500,6 +500,7 @@ function getCurrentLanguage() {
  * Apply language translations to the page
  */
 function applyTranslations(lang) {
+  renderChannels(lang);
   const dict = translations[lang] || translations.zh;
   
   // Set html lang attribute
@@ -575,3 +576,64 @@ document.addEventListener('DOMContentLoaded', () => {
   garden.onload = garden.onerror = () => cover.remove();
   document.head.append(garden);
 });
+
+// TikTok links only load third-party content when visitors choose a channel.
+function renderChannels(lang) {
+ const zh=lang!=='en', t=(cn,en)=>zh?cn:en
+ const anchor=document.querySelector('#marketing-projects')
+ const list=document.querySelector('[data-i18n="iqiyi.b1"],[data-i18n="resume.exp_iqiyi1"]')?.closest('ul')
+ if(list){
+   let links=document.querySelector('#iq-links')
+   if(!links){links=document.createElement('div');links.id='iq-links';links.style.cssText='display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 6px';list.after(links)}
+   links.innerHTML='<a class="btn btn-primary" href="Gallery.html#channels">'+t('查看运营账号','Explore channels')+' →</a><a class="btn btn-secondary" href="Gallery.html#broadcasts">'+t('查看代表作品','Featured work')+' →</a>'
+ }
+ if(!anchor)return
+ let wall=document.querySelector('#channels')
+ if(!wall){
+   wall=document.createElement('section');wall.id='channels';anchor.before(wall)
+   const css=document.createElement('style')
+   css.textContent=`
+   #channels,#broadcasts{scroll-margin-top:130px}
+   #channels{padding:32px 0 64px;color:#462e56}
+   #channels h2{font:900 clamp(24px,3vw,39px)/1.3 var(--font-mono);margin:18px 0 10px;text-shadow:2px 3px #ffb6d3}
+   #channels .tv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0}
+   #channels .tv{display:grid;grid-template-columns:1fr 24px;gap:12px;position:relative;padding:14px;border:3px solid #462e56;background:var(--shell);box-shadow:5px 5px #462e56,inset 0 -7px #462e5622;color:#462e56;text-decoration:none;transition:transform .15s steps(3)}
+   #channels .tv:before{content:'';position:absolute;inset:auto 10% -11px;height:8px;border-inline:27px solid #462e56}
+   #channels .screen{background:repeating-linear-gradient(#ffffff0b 0 2px,transparent 2px 5px),#392946;color:#fff8e6;border:3px solid #462e56;box-shadow:inset 0 0 0 3px #ffffff26;padding:16px 6px;display:grid;justify-items:center;gap:6px;text-align:center}
+   #channels .screen b{font-size:clamp(18px,1.6vw,24px)}
+   #channels small{font:700 13px/1.5 var(--font-mono)}
+   #channels .dial{display:flex;align-items:center;flex-direction:column;gap:10px}
+   #channels .dial:before,#channels .dial:after{content:'';width:17px;height:17px;border:3px solid #462e56;background:linear-gradient(135deg,#fff8dc 42%,#462e56 42% 56%,#fff8dc 56%);border-radius:50%}
+   #channels .dial i{order:3;width:20px;height:32px;background:repeating-linear-gradient(#462e56 0 3px,transparent 3px 7px)}
+   #channels .tv strong{grid-column:1/-1;display:flex;justify-content:space-between;font:800 14px/1.5 var(--font-mono)}
+   #channels .tv:is(:hover,:focus-visible){transform:translateY(-5px)}
+   #channels .tv:is(:hover,:focus-visible) .screen{background:#fff8cf;color:#462e56}
+   #channels .tv:is(:hover,:focus-visible) svg{transform:scale(1.16)}
+   #broadcasts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+   #broadcasts a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:3px solid #462e56;background:#fffbee;padding:22px;box-shadow:5px 5px #462e56;color:#462e56;text-decoration:none;line-height:1.65}
+   #broadcasts a:is(:hover,:focus-visible){background:#fff0fa}
+   #broadcasts b{font-size:21px}#broadcasts strong{margin-top:auto;color:#923461}
+   #channels h3{font-size:22px;margin-top:40px}
+   @media(max-width:900px){#channels .tv-row,#broadcasts{grid-template-columns:1fr}#channels .tv-row{gap:26px}#channels .screen b{font-size:21px}}
+   @media(max-width:760px){#channels,#broadcasts{scroll-margin-top:12px}}
+   @media(prefers-reduced-motion:reduce){#channels .tv:is(:hover,:focus-visible),#channels .tv:is(:hover,:focus-visible) svg{transform:none}}
+   `
+   document.head.append(css)
+ }
+ const attrs='target="_blank" rel="noopener noreferrer"'
+ const accounts=[['瓜瓜娱乐','talkontrend','#ffb4d2','M1 3h3V1h4v2h2V1h4v2h3v5h-2v2h-2v2h-2v2H7v-2H5v-2H3V8H1z'],['韩风追追追','hallyufanclub','#aaddff','M7 0h3v4h2v2h5v3h-3v2h-2v5H9v-3H7v3H4v-5H2V9H0V6h5V4h2z'],['韩综观察室','kiwicat11','#ccb3ff','M2 1h3v2h2v2h4V3h2V1h3v12h-2v2H4v-2H2z M5 8v2h2V8z M11 8v2h2V8z M8 11v1h2v-1z']]
+ wall.innerHTML=`<span class="section-tag">iQIYI · TIKTOK</span>
+ <h2>${t('海外社交媒体运营','Social media at iQIYI')}</h2>
+ <p>${t('我负责以下三个账号的短视频剪辑和多平台分发，每月剪辑 120+ 条短视频，至少 10 条视频的单条播放量超过 10 万。','I edited 120+ clips per month across these three accounts and coordinated publishing across platforms. At least 10 videos surpassed 100,000 views each.')}</p>
+ <div class="tv-row">${accounts.map(([name,id,color,path],i)=>`<a class="tv" style="--shell:${color}" href="https://www.tiktok.com/@${id}" ${attrs}>
+ <div class="screen"><svg width="48" height="44" viewBox="0 0 18 16" aria-hidden="true" shape-rendering="crispEdges"><path d="${path}" fill-rule="evenodd" fill="${['#ff689e','#ffbb39','#ac8af6'][i]}"/></svg><b>${name}</b><small>@${id}</small></div>
+ <div class="dial" aria-hidden="true"><i></i></div><strong><span>CH 0${i+1}</span>${t('查看 TikTok 账号','Open TikTok')} ↗</strong></a>`).join('')}</div>
+ <h3>${t('代表作品','Featured work')}</h3>
+ <div id="broadcasts">
+ <a href="https://www.tiktok.com/@iqiyiofficial/video/7686442651402374420" ${attrs}><small>01 / ${t('剧集宣发策划','Drama promotion')}</small><b>《一瓯春》</b>
+ <span>${t('我根据新加坡华人观众的追剧偏好，梳理人物关系和剧情节点，参与每周选题策划。多个宣发专题累计曝光超过 50 万次。','I mapped character relationships and key scenes to develop weekly pitches for Chinese audiences in Singapore. The campaigns generated over 500,000 combined impressions.')}</span>
+ <strong>${t('观看爱奇艺官方代表视频','Watch the featured iQIYI video')} ↗</strong></a>
+ <a href="https://www.tiktok.com/@projectafterlifetv" ${attrs}><small>02 / ${t('AI 综艺制作','AI variety production')}</small><b>Project Afterlife</b>
+ <span>${t('我参与节目前期筹备、制作和彩蛋剪辑。正片平均每集播放量超过 30 万次，节目账号一个月新增 5,000+ 名粉丝。','I assisted with pre-production and production and edited bonus clips. Full episodes averaged over 300,000 views, and the account gained 5,000+ followers in one month.')}</span>
+ <strong>${t('查看节目 TikTok 账号','Open the show on TikTok')} ↗</strong></a></div>`
+}
