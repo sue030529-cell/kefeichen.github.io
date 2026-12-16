@@ -624,7 +624,6 @@ function renderChannels(lang) {
  const accounts=[['瓜瓜娱乐','talkontrend','#ffb4d2','M1 3h3V1h4v2h2V1h4v2h3v5h-2v2h-2v2h-2v2H7v-2H5v-2H3V8H1z'],['韩风追追追','hallyufanclub','#aaddff','M7 0h3v4h2v2h5v3h-3v2h-2v5H9v-3H7v3H4v-5H2V9H0V6h5V4h2z'],['韩综观察室','kiwicat11','#ccb3ff','M2 1h3v2h2v2h4V3h2V1h3v12h-2v2H4v-2H2z M5 8v2h2V8z M11 8v2h2V8z M8 11v1h2v-1z']]
  wall.innerHTML=`<span class="section-tag">iQIYI · TIKTOK</span>
  <h2>${t('海外社交媒体运营','Social media at iQIYI')}</h2>
- <p>${t('我负责以下三个账号的短视频剪辑和多平台分发，每月剪辑 120+ 条短视频，至少 10 条视频的单条播放量超过 10 万。','I edited 120+ clips per month across these three accounts and coordinated publishing across platforms. At least 10 videos surpassed 100,000 views each.')}</p>
  <div class="tv-row">${accounts.map(([name,id,color,path],i)=>`<a class="tv" style="--shell:${color}" href="https://www.tiktok.com/@${id}" ${attrs}>
  <div class="screen"><svg width="48" height="44" viewBox="0 0 18 16" aria-hidden="true" shape-rendering="crispEdges"><path d="${path}" fill-rule="evenodd" fill="${['#ff689e','#ffbb39','#ac8af6'][i]}"/></svg><b>${name}</b><small>@${id}</small></div>
  <div class="dial" aria-hidden="true"><i></i></div><strong><span>CH 0${i+1}</span>${t('查看 TikTok 账号','Open TikTok')} ↗</strong></a>`).join('')}</div>
