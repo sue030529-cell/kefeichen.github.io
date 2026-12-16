@@ -547,3 +547,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Load the interactive portfolio garden on every page.
+document.addEventListener('DOMContentLoaded', () => {
+  const garden = document.createElement('script');
+  garden.src = 'garden.js';
+  document.head.append(garden);
+});
