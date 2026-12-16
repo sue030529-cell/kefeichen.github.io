@@ -169,7 +169,7 @@ const translations = {
     "gallery.mag_desc": "使用 InDesign 编排的时尚杂志内页，注重画面的留白与舒适的阅读节奏。",
     "gallery.btn_mag_pdf": "全屏浏览完整杂志 PDF ↗",
     "gallery.book_hint": "✦ 鼠标轻触或悬停任意书页 · 翻动浮起放大品读 ✦",
-    "gallery.book_label": "🌸 版画与媒介艺术系列",
+    "gallery.book_label": "🌸 版画创作",
 
     // ================== 简历页 (Resume) ==================
     "resume.hero_tag": "🎀 个人履历书 · CURRICULUM VITAE",
