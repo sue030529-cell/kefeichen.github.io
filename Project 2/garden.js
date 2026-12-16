@@ -58,6 +58,20 @@ dialog aside{overscroll-behavior:contain;max-height:min(65dvh,calc(100dvh - 160p
 @media(max-height:560px){nav{bottom:19%;width:89%}nav canvas{width:min(16vw,30vh)}dialog #doll{width:45px;right:3px;bottom:3px}dialog #doll span{display:none}#enter{padding:2px 8px;bottom:3%}dialog aside{bottom:12px;right:55px;width:min(340px,75vw);max-height:calc(100dvh - 24px)}}
 @media(prefers-reduced-motion:reduce){#enter svg{animation:none}}
 #doll:hover canvas{filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white)}aside{bottom:162px}@media(max-width:760px){aside{bottom:123px}dialog aside{bottom:118px}}@media(max-height:560px){aside,dialog aside{right:78px;bottom:10px;max-height:90dvh;width:min(340px,72vw)}}
+@media(max-width:760px){
+ :host{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ dialog h1{font-size:clamp(23px,7.5vw,40px);letter-spacing:0}
+ dialog h1 small{font-size:12px}
+ dialog nav span{display:grid;place-items:center;min-width:min(24vw,104px);padding:5px 4px;min-height:32px;font:700 12px/1.25 system-ui;letter-spacing:0;white-space:nowrap;border-width:2px;box-shadow:0 3px var(--ink),inset 0 -3px #ffd7d9}
+ #doll{width:48px;right:5px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #doll span{font-size:10px;padding:3px 0;border-width:2px;white-space:nowrap}
+ aside,dialog aside{width:92vw;right:4vw;bottom:106px;max-height:calc(100dvh - 128px);font-size:14px}
+}
+@media(max-height:560px) and (max-width:760px){
+ dialog h1{font-size:min(6vw,8vh)}
+ dialog nav span{min-width:0;min-height:24px;font-size:clamp(9px,2.2vw,12px);padding:2px 3px}
+ aside,dialog aside{bottom:10px;right:62px;width:min(340px,72vw);max-height:90dvh}
+}
 </style>
 ${home?'<dialog aria-labelledby="headline"><section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1 id="headline"></h1><nav></nav><a id="enter" class="box" href="#about"><span></span><svg aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path fill="currentColor" d="M0 7h15V4h-3V1h5v3h3v3h4v4h-4v3h-3v3h-5v-3h3v-3H0z"/></svg></a></section></dialog>':''}
 <button id="doll" aria-expanded="false"><span class="box"></span><canvas></canvas></button>
