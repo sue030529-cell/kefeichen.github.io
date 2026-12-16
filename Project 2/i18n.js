@@ -176,7 +176,7 @@ const translations = {
     "resume.hero_title": "学术背景与<span>实习经历</span>",
     "resume.hero_desc": "结合新加坡国立大学与多伦多大学的学术视野，拥有海外流媒体运营与品牌营销策划的完整实践经历。",
     "resume.sidebar_title": "新加坡国立大学 · 战略传播硕士在读",
-    "resume.sidebar_intro": "热衷于在多媒体语境下构筑动人叙事，精通跨国海外新媒体矩阵运营、品牌战略全案策划、生成式 AI 动漫短片创作及以人为本的用户体验设计。",
+    "resume.sidebar_intro": "我在爱奇艺做过海外社媒运营，平时会剪剧集和综艺片段，也会根据不同平台的观众调整文案。我还做过品牌策划，最近在尝试用 AI 做动画、写小程序。",
     "resume.btn_email": "✉ 电子邮箱联系",
 
     "resume.skills_title": "专业技能与工具矩阵 🎀",
@@ -435,7 +435,7 @@ const translations = {
     "resume.hero_title": "Education & <span>Experience</span>",
     "resume.hero_desc": "Integrating global perspectives from NUS and U of T with proven experience in international streaming operations and brand marketing.",
     "resume.sidebar_title": "Master of Communication at NUS",
-    "resume.sidebar_intro": "Passionate about crafting compelling brand narratives across multimedia channels, with expertise in global social media operations, brand strategy, AI video creation, and human-centered UX design.",
+    "resume.sidebar_intro": "At iQIYI, I edited drama and variety show clips and adapted the copy for audiences on different social platforms. I’ve also worked on brand strategy, and lately I’ve been using AI to make animations and build small apps.",
     "resume.btn_email": "✉ Email Susan",
 
     "resume.skills_title": "Skills & Technical Stack 🎀",
@@ -450,7 +450,7 @@ const translations = {
 
     "resume.sk1_1": "Brand visual identity", "resume.sk1_2": "Marketing funnels", "resume.sk1_3": "Consumer research", "resume.sk1_4": "B2C growth", "resume.sk1_5": "Competitor analysis",
     "resume.sk2_1": "Figma prototyping", "resume.sk2_2": "UI / UX design", "resume.sk2_3": "Photoshop", "resume.sk2_4": "Illustrator", "resume.sk2_5": "InDesign", "resume.sk2_6": "Adobe XD", "resume.sk2_7": "Dreamweaver", "resume.sk2_8": "HTML / CSS", "resume.sk2_9": "R (RStudio)",
-    "resume.sk3_1": "Short-form video editing", "resume.sk3_2": "Social media scheduling", "resume.sk3_3": "IP engagement concepts", "resume.sk3_4": "TikTok / YouTube / Facebook", "resume.sk3_5": "AI animated films",
+    "resume.sk3_1": "Short-form video editing", "resume.sk3_2": "Social media scheduling", "resume.sk3_3": "IP engagement concepts", "resume.sk3_4": "TikTok / YouTube<br>Facebook / Instagram", "resume.sk3_5": "AI animated films",
     "resume.sk4_1": "English (IELTS 6.5; professional fluency)", "resume.sk4_2": "Mandarin Chinese (native)",
     "resume.edu_nus_title": "National University of Singapore (NUS)", "resume.edu_nus_deg": "Master of Communication · Strategic Communication", "resume.edu_nus_badge": "Aug 2026 – Present · Singapore 🇸🇬", "resume.edu_nus_desc": "Studies strategic brand communication, digital media, and consumer insights.",
     "resume.edu_uot_title": "University of Toronto", "resume.edu_uot_deg": "BA in CCIT & Art History", "resume.edu_uot_badge": "Sep 2022 – Jun 2026 · Canada 🇨🇦", "resume.edu_uot_desc": "<strong>GPA 3.65/4.0 (Top 10%)</strong> · Double major in Communication, Culture, Information and Technology and Art History.",
