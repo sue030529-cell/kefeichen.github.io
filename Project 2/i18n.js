@@ -548,9 +548,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Load the interactive portfolio garden on every page.
+// Keep the portfolio behind the gate until the navigation is ready.
+const pixelTheme = document.createElement('link');
+pixelTheme.rel = 'stylesheet';
+pixelTheme.href = 'pixel.css?v=2';
+document.head.append(pixelTheme);
+const cover = document.createElement('style');
+if (/\/(index\.html|Home\.html)?$/i.test(location.pathname) && !location.hash) {
+  cover.textContent = 'html{overflow:hidden!important;background:#e3e1ff}body{visibility:hidden}';
+  document.head.append(cover);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const garden = document.createElement('script');
-  garden.src = 'garden.js';
+  garden.src = 'garden.js?v=2';
+  garden.onload = garden.onerror = () => cover.remove();
   document.head.append(garden);
 });
