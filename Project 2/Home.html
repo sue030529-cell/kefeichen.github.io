@@ -31,301 +31,119 @@
   </header>
 
   <!-- 首页主视觉 Hero 板块 -->
-  <section class="home-hero">
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span data-i18n="home.hero_name">陈可非</span>
-        <span class="hero-script-name">Susan</span>
-      </h1>
-      <p class="hero-subtitle" data-i18n="home.hero_subtitle">品牌战略策划 · 多媒体创意设计 · 数字内容叙事</p>
-      <p class="hero-bio" data-i18n="home.hero_bio">
-        你好，我是陈可非（Susan）。目前在<strong>新加坡国立大学攻读战略传播硕士</strong>，本科毕业于<strong>多伦多大学</strong>（CCIT 与艺术史荣誉学士）。
-      </p>
-
-      <div class="hero-actions">
-        <a href="#featured-projects" class="btn btn-primary" data-i18n="home.btn_projects">浏览精选项目 🎀</a>
-        <a href="#experience" class="btn btn-secondary" data-i18n="home.btn_experience">实习与履历高光 💼</a>
-        <a href="Contact.html" class="btn btn-secondary" data-i18n="home.btn_contact">联系我 💌</a>
-      </div>
+  <style>
+    .home-hero.studio{max-width:1160px;gap:clamp(36px,6vw,88px);grid-template-columns: .85fr 1.15fr;padding:clamp(38px,5vw,72px) 5%;background:none;box-shadow:none;border:0;min-height:calc(100svh - 125px)}
+    .studio .hello,.studio .console{min-width:0}
+    .studio .photo{display:inline-block;padding:8px 8px 24px;background:#fffdf1;border:3px solid #462e56;box-shadow:5px 5px #462e56;transform:rotate(-4deg);position:relative;margin:0 0 24px 6px}
+    .photo img{display:block;width:clamp(125px,13vw,174px);aspect-ratio:1;object-fit:cover;object-position:center 32%}
+    .photo:before{content:"";position:absolute;background:repeating-linear-gradient(90deg,#ff98baea 0 8px,#ffbcd8ed 8px 16px);width:54%;height:23px;top:-13px;left:23%;transform:rotate(9deg)}
+    .photo:after{content:'♥';position:absolute;bottom:-10px;right:-13px;color:#fa5386;font:bold 46px monospace;text-shadow:3px 3px #462e56}
+    .studio h1{font:900 clamp(34px,3.5vw,52px)/1.2 var(--font-mono);color:#462e56;text-shadow:3px 3px #ffb5d3}
+    .studio h1 em{font-style:normal;color:#a33268;font-size:.72em}
+    .hello p{margin:18px 0 24px;max-width:24em;line-height:1.85}
+    .hello nav{display:flex;flex-wrap:wrap;gap:14px}
+    .studio .console{background:#fff9ed;border:3px solid #462e56;box-shadow:7px 7px #462e56;padding:0 0 21px;color:#462e56}
+    .console .strip{display:flex;align-items:center;justify-content:space-between;background:#ffaecf;border-bottom:3px solid;padding:9px 18px;font:bold 14px var(--font-mono);letter-spacing:1px}
+    .console button{cursor:pointer;color:inherit;background:none;font:inherit;border:none}
+    .console .strip button{padding:5px 7px;background:#fff8de;border:2px solid;box-shadow:2px 2px #462e56}
+    .console .inside{padding:20px 6% 0}
+    .console h2{font:900 clamp(22px,2.3vw,32px)/1.3 var(--font-mono)}
+    .console p{font-size:14px;line-height:1.55;margin-top:6px}
+    .pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+    .pairs button{position:relative;aspect-ratio:1.15;border:3px solid;background:repeating-linear-gradient(45deg,#d9ccff 0 7px,#e3d9ff 7px 14px);box-shadow:3px 4px #462e56,inset 0 0 0 4px #fff9ed;display:grid;place-items:center;transition:transform .15s steps(3)}
+    .pairs button:enabled:hover{transform:translateY(-4px);background:#ffd1e4}
+    .pairs button.up{background:#ffebac;animation:turn .22s steps(5)}
+    .pairs button.done{background:#c1edcf}
+    .pairs button.done:after{content:'✓';position:absolute;right:6%;top:4%;font-weight:bold}
+    .pairs button[aria-disabled=true]{cursor:default}
+    .pairs svg{width:57%;height:auto;pointer-events:none}
+    .console .score{display:flex;gap:12px;align-items:center;border-block:2px dashed #b59fc1;padding:10px 0;font:bold 14px/1.4 var(--font-mono)}
+    .score span:first-child{white-space:nowrap;color:#a12a62}
+    #album{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    #album a{padding:6px 8px;background:#ffdaea;border:2px solid #462e56;box-shadow:2px 2px #462e56;color:#462e56;font-size:13px;font-weight:700}
+    #album a:hover{background:#ffefaa}
+    @keyframes turn{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+    @media(max-width:840px){.home-hero.studio{scroll-margin-top:300px;display:grid;grid-template-columns:1fr;max-width:590px;padding:38px 18px 100px;gap:32px}.studio .photo{float:left;margin:0 20px 12px 0;padding:4px 4px 12px}.photo img{width:78px}.photo:after{font-size:26px}.photo:before{height:15px;top:-8px}.studio h1{font-size:clamp(23px,6vw,32px)}.hello p{margin:9px 0 14px;font-size:14px;line-height:1.55;max-width:none}.hello nav{clear:both}.hello .btn{padding:10px 14px;font-size:14px;width:auto}.pairs{gap:10px}.console .strip{font-size:12px;padding:7px 10px}.console .inside{padding-top:14px}}
+    @media(prefers-reduced-motion:reduce){.pairs button.up{animation:none}}
+  </style>
+  <section id="about" class="home-hero studio">
+    <div class="hello">
+      <div class="photo"><img src="Images/profile.jpeg" alt="陈可非 Susan Chen"></div>
+      <h1><span data-i18n="home.hero_name">陈可非</span> <em id="signature">Susan</em></h1>
+      <p id="intro"></p>
+      <nav><a class="btn btn-primary" href="Gallery.html" id="works">全部作品 →</a><a class="btn btn-secondary" href="Resume.html" data-i18n="nav.resume">个人简历</a></nav>
     </div>
-
-    <div class="hero-visual">
-      <div class="profile-card-wrapper">
-        <div class="profile-img-frame">
-          <img src="Images/profile.jpeg" alt="陈可非个人肖像照片">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 精选项目展览板块 -->
-  <section id="featured-projects" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="home.proj_tag">🎀 精选作品展</span>
-        <h2 class="section-title" data-i18n="home.proj_title">核心项目与策划案例</h2>
-        <p class="section-desc" data-i18n="home.proj_desc">
-          涵盖奢侈品商业全案、市场深度调研、生成式 AI 动漫短片以及以人为本的数字交互原型。
-        </p>
-      </div>
-
-      <div class="grid-projects">
-        <!-- 项目 1: 欧莱雅商业精英挑战赛 Maison Margiela -->
-        <article class="project-card">
-          <div class="card-media">
-            <img src="Images/Maison_Margiela_Project.jpg" alt="Maison Margiela 品牌战略全案">
-            <span class="card-media-badge" data-i18n="p1.badge">🎀 欧莱雅商赛 Brandstorm</span>
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag-pill tag-featured" data-i18n="p1.tag1">品牌战略</span>
-              <span class="tag-pill" data-i18n="p1.tag2">奢侈品营销</span>
-              <span class="tag-pill" data-i18n="p1.tag3">香氛叙事</span>
-              <span class="tag-pill" data-i18n="p1.tag4">Canva 演示</span>
-            </div>
-            <h3 class="card-title" data-i18n="p1.title">Maison Margiela：奢侈品沉浸式体验与品牌传播全案</h3>
-            <p class="card-desc" data-i18n="p1.desc">
-              针对全球顶尖商业赛事欧莱雅 Brandstorm 打造，深挖 Maison Margiela 先锋解构美学与香氛产品线，构建打通全渠道的感官叙事与面向 Z 世代年轻圈层的数字触点体验。
-            </p>
-            <div class="card-footer">
-              <a href="https://www.canva.com/design/DAHDSswVoE4/EtMs_yeeLUYKKAIg9IhPiQ/edit" target="_blank" rel="noopener noreferrer" class="card-action-link" data-i18n="p1.btn_canva">
-                打开 Canva 演示全案 <span>↗</span>
-              </a>
-              <a href="Gallery.html#margiela" class="tag-pill" data-i18n="p1.btn_detail">查看案例详情</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 项目 2: My Dorm Store 市场营销全案报告 -->
-        <article class="project-card">
-          <div class="card-media">
-            <img src="Images/My_Dorm_Store_Cover.jpg" alt="My Dorm Store 市场营销调研报告">
-            <span class="card-media-badge" data-i18n="p2.badge">🌸 市场营销全案</span>
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag-pill tag-featured" data-i18n="p2.tag1">营销漏斗模型</span>
-              <span class="tag-pill" data-i18n="p2.tag2">B2C 增长</span>
-              <span class="tag-pill" data-i18n="p2.tag3">品牌 3V 框架</span>
-              <span class="tag-pill" data-i18n="p2.tag4">Wix 原型</span>
-            </div>
-            <h3 class="card-title" data-i18n="p2.title">My Dorm Store：B2C 校园宿舍生活方式品牌营销全案</h3>
-            <p class="card-desc" data-i18n="p2.desc">
-              为加拿大高校新生宿舍生活方式品牌制定全案调研与 2025 增长蓝图（销售额预计提升 20%，品牌知名度达 30%）。完成核心用户画像、营销漏斗付费广告预算分配及 Wix 官网落地页改版。
-            </p>
-            <div class="card-footer">
-              <a href="other files/My Dorm Store Marketing Report.pdf" target="_blank" class="card-action-link" data-i18n="p2.btn_pdf">
-                阅读完整报告 (PDF) <span>↗</span>
-              </a>
-              <a href="https://nisirui6.wixsite.com/my-site-7" target="_blank" rel="noopener noreferrer" class="tag-pill">线上落地页 ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 项目 3: AI 原创动漫《另一场绽放》 -->
-        <article class="project-card">
-          <div class="card-media">
-            <img src="Images/In_Another_Bloom_AI.jpg" alt="AI 动漫作品 另一场绽放">
-            <span class="card-media-badge" data-i18n="p3.badge">✨ 原创 AI 概念短片</span>
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag-pill tag-featured" data-i18n="p3.tag1">AIGC 导演作品</span>
-              <span class="tag-pill" data-i18n="p3.tag2">Midjourney / Runway</span>
-              <span class="tag-pill" data-i18n="p3.tag3">原创音乐</span>
-              <span class="tag-pill" data-i18n="p3.tag4">分镜脚本</span>
-            </div>
-            <h3 class="card-title" data-i18n="p3.title">《另一场绽放 (In Another Bloom)》：原创 AI 动漫概念短片</h3>
-            <p class="card-desc" data-i18n="p3.desc">
-              由陈可非独立编剧、提示词架构与全流程制作的原创 AI 动漫艺术短片。探索生成式技术在艺术连贯性、电影级光影美学与情绪音乐同步表达中的前沿潜能。
-            </p>
-            <div class="card-footer">
-              <a href="https://www.youtube.com/watch?v=8Vp1lhLAo2I&t=71s" target="_blank" rel="noopener noreferrer" class="card-action-link" data-i18n="p3.btn_yt">
-                在 YouTube 上观看 <span>▶</span>
-              </a>
-              <a href="Gallery.html#ai-anime" class="tag-pill" data-i18n="p3.btn_detail">创作解析</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 项目 4: SSENSE 奢侈品电商网站界面重塑 -->
-        <article class="project-card">
-          <div class="card-media">
-            <img src="Images/SSENSE_Redesign_Cover.jpg" alt="SSENSE 界面改版项目">
-            <span class="card-media-badge" data-i18n="p4.badge">💖 UI/UX 体验设计</span>
-          </div>
-          <div class="card-body">
-            <div class="card-tags">
-              <span class="tag-pill tag-featured" data-i18n="p4.tag1">Figma 高保真原型</span>
-              <span class="tag-pill" data-i18n="p4.tag2">交互体验审计</span>
-              <span class="tag-pill" data-i18n="p4.tag3">奢品数字零售</span>
-            </div>
-            <h3 class="card-title" data-i18n="p4.title">SSENSE：高定电商数字导购体验重构设计</h3>
-            <p class="card-desc" data-i18n="p4.desc">
-              针对国际前沿时尚电商平台 SSENSE 进行全链路 UX 用户体验审计，在 Figma 中重塑高保真交互原型，完美兼顾先锋画报般的极简视觉与顺畅无阻的购物结算路径。
-            </p>
-            <div class="card-footer">
-              <a href="https://www.figma.com/file/NtJrOQ6XCEN53p4kDRyqcV/SSENSE?type=design&node-id=0%3A1&mode=design&t=7XXbhfQ2fX0tbKRV-1" target="_blank" rel="noopener noreferrer" class="card-action-link" data-i18n="p4.btn_figma">
-                打开 Figma 原型 <span>↗</span>
-              </a>
-              <a href="Gallery.html#ssense" class="tag-pill" data-i18n="p4.btn_detail">设计说明幻灯</a>
-            </div>
-          </div>
-        </article>
+    <div class="console">
+      <div class="strip">✿ SUSAN'S ARCADE <button id="shuffle" type="button"></button></div>
+      <div class="inside">
+        <h2 id="match-title"></h2><p id="rules"></p>
+        <div class="pairs" role="group" aria-labelledby="match-title"></div>
+        <div class="score" role="status" aria-atomic="true"><span id="count"></span><span id="hint"></span></div>
+        <div id="album"></div>
       </div>
     </div>
   </section>
-
-  <!-- 职业经历与学术高光板块 -->
-  <section id="experience" class="section" style="background: rgba(255, 255, 255, 0.75); border-top: 2px double var(--border-vintage); border-bottom: 2px double var(--border-vintage);">
-    <div class="container">
-
-      <!-- 标题导言 -->
-      <div class="section-header">
-        <span class="section-tag" data-i18n="exp.tag">💼 职业与学术经历高光</span>
-        <h2 class="section-title" data-i18n="exp.title">实习履历与教育背景</h2>
-        <p class="section-desc" data-i18n="exp.desc">
-          拥有海外流媒体跨国新媒体运营、品牌全套视觉体系搭建以及头部内容平台 IP 策划落地的完整实操经验。
-        </p>
-      </div>
-
-      <!-- 数据成就看板 -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-num" data-i18n="stat.s1_num">前 10%</div>
-          <div class="stat-label" data-i18n="stat.s1_label">🎓 多大 GPA 3.65 · 连续三年院长荣誉榜</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-i18n="stat.s2_num">10w+</div>
-          <div class="stat-label" data-i18n="stat.s2_label">🚀 爱奇艺海外娱乐短视频爆款播放量</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-i18n="stat.s3_num">350+ 条</div>
-          <div class="stat-label" data-i18n="stat.s3_label">📱 单月多社媒矩阵常态化分发上线</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-i18n="stat.s4_num">+23%</div>
-          <div class="stat-label" data-i18n="stat.s4_label">📈 快看头部顶级 IP 互动模块参与率</div>
-        </div>
-      </div>
-
-      <!-- 三大名企核心实习经历 -->
-      <div class="exp-home-list">
-
-        <!-- 经历 1: 爱奇艺 -->
-        <article class="exp-home-card">
-          <div class="exp-card-header">
-            <div class="exp-company-box">
-              <span class="exp-company-badge">🌏</span>
-              <div>
-                <h3 class="exp-company-name" data-i18n="iqiyi.name">爱奇艺（新加坡 · 全英工作环境）</h3>
-                <span class="exp-role-title" data-i18n="iqiyi.role">海外新媒体运营实习生 · Overseas New Media Operations Intern</span>
-              </div>
-            </div>
-            <span class="tag-pill tag-featured" data-i18n="iqiyi.date">2026.08 – 2026.11 · 新加坡</span>
-          </div>
-
-          <ul class="exp-bullets-list">
-            <li class="exp-bullet-item" data-i18n="iqiyi.b1"><strong>海外短视频剪辑：</strong>负责三个娱乐账号，每月产出 <strong>120+ 条</strong>短视频，其中至少 10 条单条播放量突破 10 万。</li>
-            <li class="exp-bullet-item" data-i18n="iqiyi.b2"><strong>多平台宣发：</strong>为 TikTok、YouTube 和 Facebook 定制文案与标签，单月发布 <strong>350+ 条内容</strong>。</li>
-            <li class="exp-bullet-item" data-i18n="iqiyi.b3"><strong>剧集宣发策划：</strong>结合新加坡华人观众的追剧偏好，参与策划《一瓯春》宣发专题，累计曝光<strong>超过 50 万次</strong>。</li>
-            <li class="exp-bullet-item" data-i18n="iqiyi.b4"><strong>AI 综艺制作：</strong>参与《Project Afterlife》筹备、制作和彩蛋剪辑，正片平均每集播放量<strong>超过 30 万次</strong>，账号一个月涨粉 <strong>5,000+</strong>。</li>
-          </ul>
-        </article>
-
-        <!-- 经历 2: GoldPulse Media -->
-        <article class="exp-home-card">
-          <div class="exp-card-header">
-            <div class="exp-company-box">
-              <span class="exp-company-badge">🇨🇦</span>
-              <div>
-                <h3 class="exp-company-name" data-i18n="gp.name">GoldPulse Media（加拿大）</h3>
-                <span class="exp-role-title" data-i18n="gp.role">品牌营销实习生 · Brand Marketing Intern</span>
-              </div>
-            </div>
-            <span class="tag-pill" data-i18n="gp.date">2025.09 – 2026.04 · 加拿大</span>
-          </div>
-
-          <ul class="exp-bullets-list">
-            <li class="exp-bullet-item" data-i18n="gp.b1">
-              <strong>品牌视觉体系搭建与社媒重塑：</strong>负责 solproperties 房地产公司海外社交品牌视觉体系策划，完成 Logo、动态贴纸、社媒全套视觉物料定义与落地，规范 Instagram 整体视觉语言；改版后单篇封面<strong>稳定收获 3000+ 浏览量，带动互动率提升 5%，粉丝 3 个月净增 1200+</strong>，夯实品牌在海外社交平台的视觉辨识度。
-            </li>
-            <li class="exp-bullet-item" data-i18n="gp.b2">
-              <strong>海外数字营销全案策划落地：</strong>参与海外房地产数字营销全案策划，深入开展前期市场调研与竞品打法拆解，输出完整营销活动策划思路并全程跟进项目执行协调与复盘，成功支撑 <strong>3 个客户营销项目按时高质量交付落地</strong>。
-            </li>
-            <li class="exp-bullet-item" data-i18n="gp.b3">
-              <strong>营销数据诊断与精细化策略迭代：</strong>基于社媒传播数据与用户互动行为开展营销效果诊断，拆解曝光、互动、转化核心指标并输出体系化优化建议，反向指导后续品牌策划与传播节奏，大幅提升内容完读率。
-            </li>
-          </ul>
-        </article>
-
-        <!-- 经历 3: 快看世界 -->
-        <article class="exp-home-card">
-          <div class="exp-card-header">
-            <div class="exp-company-box">
-              <span class="exp-company-badge">📱</span>
-              <div>
-                <h3 class="exp-company-name" data-i18n="kk.name">北京快看世界科技有限公司 (Kuaikan World)</h3>
-                <span class="exp-role-title" data-i18n="kk.role">内容运营实习生 · Content Operations Intern</span>
-              </div>
-            </div>
-            <span class="tag-pill" data-i18n="kk.date">2025.04 – 2025.06 · 北京</span>
-          </div>
-
-          <ul class="exp-bullets-list">
-            <li class="exp-bullet-item" data-i18n="kk.b1">
-              <strong>多 IP 全周期运营策划管理：</strong>独立承担 <strong>8 个漫画项目</strong>全流程运营策划工作，涵盖前期内容定位、选题规划、排期策划到上线版本配置与全链路管理，<strong>带动项目整体用户停留时长提升 16%</strong>，保障项目稳定运营表现。
-            </li>
-            <li class="exp-bullet-item" data-i18n="kk.b2">
-              <strong>头部爆款 IP 视觉传播策略：</strong>深度参与头部流量 IP《娘娘腔》传播策划，针对封面展示形式输出视觉包装升级方案，精准触达核心圈层用户，<strong>激活 40,000+ 次核心圈层曝光</strong>，大幅提升 IP 在平台内的声量与吸引力。
-            </li>
-            <li class="exp-bullet-item" data-i18n="kk.b3">
-              <strong>IP 沉浸式互动玩法产品策划：</strong>聚焦女性向高黏性粉丝特质，搭建专属角色素材库与剧情热点场景，设计沉浸式交互玩法并定制互动运营，<strong>带动该 IP 专属互动模块用户参与率提升 23%</strong>，深化爆款 IP 长效商业价值。
-            </li>
-          </ul>
-        </article>
-
-      </div>
-
-      <!-- 教育背景与奖学金卡片 -->
-      <div class="edu-banner-grid">
-        <div class="edu-mini-card">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-            <span style="font-size: 1.5rem;">🎓</span>
-            <div>
-              <h4 style="font-family: var(--font-serif-cn); font-size: 1.35rem; font-weight: 700; color: var(--text-ink-dark);" data-i18n="edu.nus_title">新加坡国立大学 (NUS)</h4>
-              <p style="font-size: 0.9rem; color: var(--wine-seal); font-weight: 600;" data-i18n="edu.nus_deg">战略传播 硕士 · Master of Communication (2026.08 – 至今)</p>
-            </div>
-          </div>
-          <p style="font-size: 0.94rem; color: var(--text-ink-medium); line-height: 1.75; margin-top: 0.65rem;" data-i18n="edu.nus_desc">
-            专注于战略品牌传播、数字媒体文化以及数据驱动的消费者洞察前沿学术研究。
-          </p>
-        </div>
-
-        <div class="edu-mini-card">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-            <span style="font-size: 1.5rem;">🎓</span>
-            <div>
-              <h4 style="font-family: var(--font-serif-cn); font-size: 1.35rem; font-weight: 700; color: var(--text-ink-dark);" data-i18n="edu.uot_title">多伦多大学 (University of Toronto)</h4>
-              <p style="font-size: 0.9rem; color: var(--wine-seal); font-weight: 600;" data-i18n="edu.uot_deg">传播、文化、信息与技术 学士 · BA in CCIT (2022.09 – 2026.06)</p>
-            </div>
-          </div>
-          <p style="font-size: 0.94rem; color: var(--text-ink-medium); line-height: 1.75; margin-top: 0.65rem;" data-i18n="edu.uot_desc">
-            <strong>GPA 3.65/4.0（前 10% 优秀毕业生）</strong> · 荣获 Dr. Annie Smith Travelling Scholarship、入学奖学金，<strong>连续三年登上校长荣誉名单 (Dean's List)</strong>。
-          </p>
-        </div>
-      </div>
-
-      <!-- 按钮跳转 -->
-      <div style="text-align: center; margin-top: 3.5rem;">
-        <a href="Resume.html" class="btn btn-primary" style="padding: 0.9rem 2.4rem; font-size: 1.1rem;" data-i18n="home.btn_view_resume">
-          查看完整简历与专业技能墙 ↗
-        </a>
-      </div>
-
-    </div>
-  </section>
-
+  <script>
+  (()=>{
+    function oldLink(){
+      if(location.hash==='#experience')location.replace('Resume.html#work')
+      if(location.hash==='#featured-projects')location.replace('Gallery.html')
+    }
+    oldLink()
+    addEventListener('hashchange',oldLink)
+    const $=id=>document.getElementById(id), board=document.querySelector('.pairs')
+    const art=[
+      ['花朵','flower','.....pp...pp.....','...pphhppphhpp...','...phhhppphhhp...','....phhhhhhhp....','..pphhyyyyyhhpp..','.phhhywwyyyyhhhp.','.phhhyoooooyhhhp.','..pphhyyyyyhhpp..','....phhhhhhhp....','...phhhppphhhp...','...pphppgpphpp...','....pp..g..pp....','....ggg.g.ggg....','.....ggggggg.....','........g........'],
+      ['小屋','house','........x........','.......xpx.......','......xpppx..xx..','.....xpphppx.xx..','....xpphhhppxwwx.','...xpphhhhhppxx..','..xpphhhhhhhppx..','.xpppppppppppppx.','..xxwwwwwwwwwxx..','...xwwwwwwwwwx...','...xwbbwwxxxwx...','...xwbbwwxoxwx...','...xwwwwwxoywx...','...xwwwwwxoxwx...','...xxxxxxxxxxx...'],
+      ['电视','TV','....x.......x....','.....x.....x.....','......x...x......','.......xxx.......','.xxxxxxxxxxxxxxx.','.xbbbbbbbbbbbbbx.','.xbxxxxxxxxxbbbx.','.xbxwwppwwwxbybx.','.xbxwwpppwwxbbbx.','.xbxwwppppwxbpbx.','.xbxwwpppwwxbbbx.','.xbxwwppwwwxbbbx.','.xbxxxxxxxxxbbbx.','.xxxxxxxxxxxxxxx.','...xx.......xx...'],
+      ['信封','envelope','.................','.................','.................','.xxxxxxxxxxxxxxx.','.xwwwwwwwwwwwwwx.','.xxwwwppwppwwwxx.','.xwxwphhhhhpwxwx.','.xwwxphhhhhpxwwx.','.xwwwxphhhpxwwwx.','.xwwwwxphpxwwwwx.','.xwwwxwxpxwxwwwx.','.xwwxwwwwwwwxwwx.','.xxxxxxxxxxxxxxx.']
+    ]
+    const icons=art.map(rows=>'<svg aria-hidden="true" viewBox="0 0 17 15" shape-rendering="crispEdges">'+rows.slice(2).map((line,y)=>[...line].map((v,x)=>v==='.'?'':'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+({x:'#462e56',w:'#fffcdd',b:'#76ccec',o:'#c27336',p:'#b72f68',h:'#ff759d',g:'#318858',y:'#ffcc45'})[v]+'"/>').join('')).join('')+'</svg>')
+    const projects=[['另一场绽放','In Another Bloom','ai-anime'],['找到 FindIt','FindIt','findit'],['爱奇艺','iQIYI','channels']]
+    let deck,open=[],found=[],timer,tries=0,zh=true
+    const t=(a,b)=>zh?a:b
+    function paint(){
+      zh=!document.body.classList.contains('lang-en')
+      $('signature').textContent=t('Susan','陈可非')
+      $('intro').textContent=t('我做品牌策划，也剪短片、写小程序。翻开信封，看看我把哪些故事藏进了花园。','I turn stories into experiences you can take part in, from brand campaigns and short films to little apps I build.')
+      $('works').textContent=t('全部作品 →','All work →')
+      $('shuffle').textContent=t('↻ 重玩','↻ Replay')
+      $('match-title').textContent=t('花园翻翻乐','Garden Pairs')
+      $('rules').textContent=t('翻开两封信，配对相同图案，发现一件作品。','Open two envelopes. Each matching pair reveals a project.')
+      ;[...board.children].forEach((el,i)=>{
+        const k=deck[i],done=found.includes(k),up=done||open.includes(i),face=up?k:3
+        if(el.dataset.face!==String(face)){el.innerHTML=icons[face];el.dataset.face=face}
+        el.className=done?'done':up?'up':''
+        el.setAttribute('aria-disabled',String(up||open.length===2))
+        el.setAttribute('aria-label',(i+1)+' · '+art[face][zh?0:1]+(done?t(' 已配对',' matched'):''))
+      })
+      $('count').textContent='♥ '+found.length+' / 3'
+      $('hint').textContent=found.length===3?t('花园集齐啦！共翻了 '+tries+' 组。','Garden complete in '+tries+' tries!'):open.length===2?t('再试一次，记住它们的位置！','Try again. Remember those spots!'):open.length?t('找找另一张'+art[deck[open[0]]][0]+'。','Find the other '+art[deck[open[0]]][1]+'.'):found.length?t('配对成功！点击下方作品看看。','A match! Explore the project below.'):t('选一封信开始吧。','Choose an envelope to start.')
+      $('album').replaceChildren(...found.map(k=>{const a=document.createElement('a');a.href='Gallery.html#'+projects[k][2];a.textContent=projects[k][zh?0:1]+' ↗';return a}))
+    }
+    function restart(){
+      clearTimeout(timer);open=[];found=[];tries=0;deck=[0,1,2,0,1,2]
+      for(let i=5;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+      paint()
+    }
+    for(let i=0;i<6;i++){
+      let button=document.createElement('button');button.type='button';board.append(button)
+      button.onclick=()=>{
+        if(open.length===2||open.includes(i)||found.includes(deck[i]))return
+        open.push(i)
+        if(open.length===2){
+          tries++
+          if(deck[open[0]]===deck[i]){found.push(deck[i]);open=[]}
+          else timer=setTimeout(()=>{open=[];paint()},900)
+        }
+        paint()
+      }
+    }
+    $('shuffle').onclick=restart
+    new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']})
+    restart()
+  })()
+  </script>
   <!-- 网站页脚 -->
   <footer class="site-footer">
     <div class="footer-container">
