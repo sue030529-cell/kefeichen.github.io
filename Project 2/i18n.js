@@ -147,7 +147,7 @@ const translations = {
     "gallery.film_director_tag": "✨ 独立全流程导演作品",
     "gallery.film_title": "《另一场绽放 (In Another Bloom)》",
     "gallery.film_sub": "原创 AI 电影级动漫概念短片 · 全流程编导作品",
-    "gallery.film_desc": "这部短片由陈可非独立编剧和制作，使用生成式 AI 完成画面，并尝试让角色、场景和音乐在不同镜头间保持连贯。",
+    "gallery.film_desc": "这部短片由我独立编剧和制作，使用生成式 AI 完成画面，并尝试让角色、场景和音乐在不同镜头间保持连贯。",
     "gallery.btn_yt_watch": "前往 YouTube 观看完整视频 ▶",
     "gallery.film_hd_pill": "高清 1080P · 原创音乐",
     "gallery.card_yt_jump": "前往 YouTube 观看 ↗",
@@ -163,7 +163,7 @@ const translations = {
 
     "gallery.sec4_tag": "🎨 视觉传达与刊物排版",
     "gallery.sec4_title": "印刷媒介与杂志出版",
-    "gallery.sec4_desc": "收录我在多伦多大学完成的时尚杂志排版和版画作品。",
+    "gallery.sec4_desc": "收录我本科时完成的时尚杂志排版和版画作品。",
     "gallery.mag_tag": "InDesign 刊物编排全案",
     "gallery.mag_title": "时尚杂志排版设计与视觉编辑",
     "gallery.mag_desc": "使用 InDesign 编排的时尚杂志内页，注重画面的留白与舒适的阅读节奏。",
