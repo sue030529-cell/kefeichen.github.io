@@ -31,3 +31,20 @@ body{background:linear-gradient(90deg,#bc9cd326 1px,transparent 1px) 0 0/24px 24
 .pixel-flower{width:1.45em;height:1.45em;vertical-align:middle;image-rendering:pixelated;display:inline-block;margin-right:.25em}
 @media(max-width:760px){.site-header{position:relative}.hero-script-name{font-size:32px}.section,.home-hero{scroll-margin-top:10px}.site-footer{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep the badge beside the title and let the role use the full line. */
+.resume-main .timeline-header{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(45%);
+ align-items:start;gap:6px 16px;margin-bottom:14px
+}
+.timeline-header>div:first-child{display:contents}
+.timeline-header .timeline-title{grid-area:1/1;margin:0;overflow-wrap:anywhere}
+.timeline-header .timeline-institution{grid-area:2/1/3/-1;margin:0;overflow-wrap:anywhere}
+.timeline-header .timeline-badge{
+ grid-area:1/2;justify-self:end;margin:0;text-align:center;line-height:1.55;
+ max-width:100%;overflow-wrap:anywhere;text-wrap:balance
+}
+@media(max-width:680px){
+ .resume-main .timeline-header{grid-template-columns:minmax(0,1fr);gap:8px}
+ .timeline-header .timeline-badge{grid-area:3/1;padding:4px 9px}
+}
