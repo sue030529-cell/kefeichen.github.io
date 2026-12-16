@@ -39,8 +39,18 @@ dialog section{min-height:0;height:100%;touch-action:pinch-zoom}
 nav a:focus-visible{outline:4px dashed #703893;outline-offset:2px}
 @media(max-height:720px){h1{top:12%}h1 small{margin-bottom:8px}section p{margin-top:14px}nav{bottom:9%}}
 @media(max-height:560px){header{margin:8px 14px}h1{top:15%;font-size:min(7vw,9vh)}h1 small,section p,nav:before{display:none}nav{bottom:8%;width:98%;grid-template-columns:repeat(5,1fr)}nav a,nav a:nth-child(4){grid-column:auto;gap:2px}nav canvas{width:min(18vw,36vh)}nav span{min-width:0;padding:4px;font-size:clamp(9px,2.5vw,13px);letter-spacing:0}}
+#enter{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;background:#ffbed9;font-weight:800;letter-spacing:1px}
+#enter:is(:hover,:focus-visible){background:#fff4a7}
+#enter svg{animation:nudge 1.2s steps(3) infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+dialog{touch-action:auto}
+dialog aside{overscroll-behavior:contain;max-height:min(65dvh,calc(100dvh - 160px))}
+@media(max-width:760px){#enter{font-size:13px;padding:6px 12px;bottom:3%}dialog #doll{width:56px;right:5px}dialog aside{bottom:108px;max-height:calc(100dvh - 125px)}}
+@media(max-height:720px){nav{bottom:16%}#enter{bottom:3%;font-size:12px;padding:5px 10px}}
+@media(max-height:560px){nav{bottom:19%;width:89%}nav canvas{width:min(16vw,30vh)}dialog #doll{width:45px;right:3px;bottom:3px}dialog #doll span{display:none}#enter{padding:2px 8px;bottom:3%}dialog aside{bottom:12px;right:55px;width:min(340px,75vw);max-height:calc(100dvh - 24px)}}
+@media(prefers-reduced-motion:reduce){#enter svg{animation:none}}
 </style>
-${home?'<dialog aria-labelledby="headline"><section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1 id="headline"></h1><nav></nav></section></dialog>':''}
+${home?'<dialog aria-labelledby="headline"><section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1 id="headline"></h1><nav></nav><a id="enter" class="box" href="#about"><span></span><svg aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path fill="currentColor" d="M0 7h15V4h-3V1h5v3h3v3h4v4h-4v3h-3v3h-5v-3h3v-3H0z"/></svg></a></section></dialog>':''}
 <button id="doll" aria-expanded="false"><span class="box"></span><canvas></canvas></button>
 <aside hidden><button id="close" aria-label="关闭 Close">×</button>✿ SUSAN · GUIDE<article aria-live="polite"></article><div id="quick"></div><form><input maxlength="150" required aria-label="提问 Ask Susan"><button aria-label="发送 Send">➤</button></form></aside>`
 const $=s=>ui.querySelector(s),ink='#462e56'
@@ -90,13 +100,18 @@ if(home){
  gate.oncancel=e=>e.preventDefault()
  function syncGate(){
    if(!location.hash){
-     toggle(false)
+     gate.append($('#doll'),$('aside'))
+     $('aside').hidden=true
+     $('#doll').setAttribute('aria-expanded','false')
      if(!gate.open)gate.showModal()
      document.body.classList.add('garden-lock')
      document.documentElement.style.overflow='hidden'
      scene()
    }else{
      gate.close()
+     ui.append($('#doll'),$('aside'))
+     $('aside').hidden=true
+     $('#doll').setAttribute('aria-expanded','false')
      document.body.classList.remove('garden-lock')
      document.documentElement.style.overflow=''
      const target=document.getElementById(location.hash.slice(1))
@@ -113,6 +128,7 @@ function render(){
  en=document.body.classList.contains('lang-en')
  serial++
  if(home){
+ $('#enter span').textContent=say('进入主页','Enter portfolio')
  $('#lang').textContent=say('EN','中文')
  $('h1').innerHTML=say('<small>✦ SUSAN’S GARDEN ✦</small>欢迎来到<em>陈可非</em>的花园','<small>✦ WELCOME TO ✦</small><em>Susan’s</em> Garden')+'<p>'+say('点击一盆花，认识我多一点','Pick a flower to explore')+'</p>'
  $('nav').replaceChildren()
@@ -121,6 +137,7 @@ function render(){
 
  scene()
  }
+ $('#doll').setAttribute('aria-label',say('问问可非','Ask Susan'))
  $('#doll span').textContent=say('问问可非','Ask me')
  $('input').placeholder=say('想了解哪个项目？','Ask about a project')
  $('article').textContent=say('你好！我是可非的像素向导。想看品牌策划、AI 短片，还是了解我的经历？','Hi! I’m Susan’s pixel guide. Ask me about campaigns, AI films or internships.')
