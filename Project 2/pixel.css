@@ -58,3 +58,39 @@ body{background:linear-gradient(90deg,#bc9cd326 1px,transparent 1px) 0 0/24px 24
 .resume-sidebar .skills-pills-list .tag-pill{min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 5px;line-height:1.4;letter-spacing:0;font:700 13px/1.4 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;box-shadow:2px 2px #462e56!important}
 .skills-pills-list .tag-featured,.skills-group:last-child .skills-pills-list .tag-pill{grid-column:1/-1}
 @container(max-width:265px){.resume-sidebar .skills-pills-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Contact: paired panels with evenly spaced contact methods. */
+.contact-grid{align-items:stretch;gap:clamp(24px,3vw,42px)}
+.contact-grid>div,.contact-method-item>div:last-child,.contact-grid .form-group{min-width:0}
+.contact-grid .contact-info-card{display:flex;flex-direction:column}
+.contact-grid .contact-method-list{flex:1;margin:0;gap:0;display:grid;grid-template-rows:repeat(4,1fr)}
+.contact-grid .contact-method-item{align-items:center;padding:18px 0;border-top:2px dashed #d9c7dc}
+.contact-grid .contact-method-value{overflow-wrap:anywhere}
+.contact-grid .form-group{margin-bottom:18px}
+.contact-grid .form-control{display:block;padding:12px 14px}
+.contact-grid textarea{resize:vertical}
+@media(min-width:993px){
+ .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-grid>div{padding:clamp(26px,2.8vw,40px)}
+ .contact-grid .contact-info-card>div:first-child,.contact-grid .contact-form-card>p{margin-bottom:20px!important}
+ .contact-grid .contact-form-card{display:flex;flex-direction:column}
+ .contact-grid .contact-form-card form{margin-top:auto}
+}
+@media(max-width:992px){
+ .contact-grid{grid-template-columns:minmax(0,1fr)}
+ .contact-grid .contact-method-list{grid-template-rows:auto}
+ .contact-grid .contact-method-item{gap:14px}
+ .contact-grid .contact-method-item:last-child{padding-bottom:0}
+}
+@media(max-width:540px){
+ .contact-grid>div{padding:22px 16px}
+ .contact-grid .contact-info-card>div:first-child{gap:12px!important;margin-bottom:18px!important}
+ .contact-grid .contact-info-card>div:first-child>div:first-child{width:64px!important;height:64px!important;flex:none}
+ .contact-grid .contact-icon-box{width:38px;height:38px}
+ .contact-grid .contact-method-value{font-size:14px}
+}
+
+/* Keep only the name in shared branding and profile headings. */
+.site-header .brand-subtitle,.resume-sidebar [data-i18n="resume.sidebar_title"],.contact-info-card [data-i18n="contact.card_role"]{display:none!important}
+.contact-info-card h2{margin-bottom:0!important}
+.resume-sidebar .sidebar-intro{margin-top:14px}
