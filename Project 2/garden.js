@@ -1,6 +1,7 @@
 (()=>{
 const home=document.querySelector('.home-hero'),root=document.createElement('div')
 document.body.prepend(root)
+
 const ui=root.attachShadow({mode:'open'})
 ui.innerHTML=`<style>
 :host{--ink:#462e56;color:var(--ink);font:600 15px/1.45 system-ui,sans-serif}
@@ -21,7 +22,7 @@ nav canvas{width:min(16vw,27svh,216px);transition:transform .18s steps(4)}
 nav a:is(:hover,:focus-visible) canvas{transform:translateY(-14px) rotate(-5deg) scale(1.08)}
 nav span{min-width:105px;letter-spacing:1px}
 nav a:is(:hover,:focus-visible) span,.box:hover{background:#ffb7d2}
-#skip{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:bold 14px monospace;letter-spacing:2px}
+
 #doll{position:fixed;bottom:16px;right:18px;width:90px;z-index:5000;animation:bob 2.5s steps(5) infinite;filter:drop-shadow(0 4px 0 #65447533)}
 #doll span{display:block;font-size:12px;padding:4px;background:white}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -30,10 +31,16 @@ aside{position:fixed;bottom:145px;right:20px;width:min(350px,92vw);z-index:5001;
 article a{display:block;color:#99385c;text-decoration:underline}
 #quick button{background:#ffdeec;margin:3px;padding:5px 8px;font-size:13px;border-radius:5px}
 form{display:flex;gap:8px;margin-top:12px}input{width:0;flex:1;cursor:text;box-shadow:none;padding:8px;font-size:16px}form button{font-size:22px}
-@media(max-width:760px){section{min-height:680px}header{font-size:11px;letter-spacing:0}header b{font-size:15px}h1{top:14%;font-size:8.3vw;-webkit-text-stroke:4px var(--ink);text-shadow:0 4px var(--ink),0 7px #f891b7}section p{font-size:12px;margin-top:20px}nav{width:98%;bottom:15%;grid-template-columns:repeat(6,1fr);row-gap:3svh}nav:before{content:"";position:absolute;top:calc(min(31vw,18svh) - 9px);left:1%;width:98%;height:10px;background:#ffdcaa;border:2px solid #895667;box-shadow:inset 0 -4px #da946b;z-index:-1}nav a{grid-column:span 2;gap:2px}nav a:nth-child(4){grid-column:2/span 2}nav canvas{width:min(31vw,18svh)}nav span{min-width:0;padding:5px 9px;font-size:12px}#doll{width:62px;right:8px;bottom:10px}#doll span{font-size:10px}aside{bottom:112px;right:4vw}#skip{font-size:12px}}
+@media(max-width:760px){section{min-height:680px}header{font-size:11px;letter-spacing:0}header b{font-size:15px}h1{top:14%;font-size:8.3vw;-webkit-text-stroke:4px var(--ink);text-shadow:0 4px var(--ink),0 7px #f891b7}section p{font-size:12px;margin-top:20px}nav{width:98%;bottom:15%;grid-template-columns:repeat(6,1fr);row-gap:3svh}nav:before{content:"";position:absolute;top:calc(min(31vw,18svh) - 9px);left:1%;width:98%;height:10px;background:#ffdcaa;border:2px solid #895667;box-shadow:inset 0 -4px #da946b;z-index:-1}nav a{grid-column:span 2;gap:2px}nav a:nth-child(4){grid-column:2/span 2}nav canvas{width:min(31vw,18svh)}nav span{min-width:0;padding:5px 9px;font-size:12px}#doll{width:62px;right:8px;bottom:10px}#doll span{font-size:10px}aside{bottom:112px;right:4vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+dialog{margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100dvh;overflow:hidden;color:inherit;overscroll-behavior:none;touch-action:pinch-zoom}
+dialog::backdrop{background:#dfe0ff}
+dialog section{min-height:0;height:100%;touch-action:pinch-zoom}
+nav a:focus-visible{outline:4px dashed #703893;outline-offset:2px}
+@media(max-height:720px){h1{top:12%}h1 small{margin-bottom:8px}section p{margin-top:14px}nav{bottom:9%}}
+@media(max-height:560px){header{margin:8px 14px}h1{top:15%;font-size:min(7vw,9vh)}h1 small,section p,nav:before{display:none}nav{bottom:8%;width:98%;grid-template-columns:repeat(5,1fr)}nav a,nav a:nth-child(4){grid-column:auto;gap:2px}nav canvas{width:min(18vw,36vh)}nav span{min-width:0;padding:4px;font-size:clamp(9px,2.5vw,13px);letter-spacing:0}}
 </style>
-${home?'<section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1></h1><nav></nav><a id="skip" href="#about"></a></section>':''}
+${home?'<dialog aria-labelledby="headline"><section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1 id="headline"></h1><nav></nav></section></dialog>':''}
 <button id="doll" aria-expanded="false"><span class="box"></span><canvas></canvas></button>
 <aside hidden><button id="close" aria-label="关闭 Close">×</button>✿ SUSAN · GUIDE<article aria-live="polite"></article><div id="quick"></div><form><input maxlength="150" required aria-label="提问 Ask Susan"><button aria-label="发送 Send">➤</button></form></aside>`
 const $=s=>ui.querySelector(s),ink='#462e56'
@@ -79,7 +86,26 @@ let en,serial=0
 const say=(zh,eng)=>en?eng:zh
 if(home){
  home.id='about'
- home.style.scrollMarginTop='110px'
+ const gate=$('dialog')
+ gate.oncancel=e=>e.preventDefault()
+ function syncGate(){
+   if(!location.hash){
+     toggle(false)
+     if(!gate.open)gate.showModal()
+     document.body.classList.add('garden-lock')
+     document.documentElement.style.overflow='hidden'
+     scene()
+   }else{
+     gate.close()
+     document.body.classList.remove('garden-lock')
+     document.documentElement.style.overflow=''
+     const target=document.getElementById(location.hash.slice(1))
+     if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:'instant'})}
+   }
+ }
+ addEventListener('hashchange',syncGate)
+ addEventListener('pageshow',syncGate)
+ syncGate()
  $('#lang').onclick=()=>document.getElementById('lang-toggle').click()
  addEventListener('resize',scene)
 }
@@ -92,7 +118,7 @@ function render(){
  $('nav').replaceChildren()
  ;['#about','Gallery.html','#experience','Resume.html','Contact.html'].forEach((href,i)=>{
  let a=document.createElement('a');a.href=href;a.innerHTML='<canvas></canvas><span>'+say(['关于我','作品集','成长经历','个人简历','联系我'],['About','Projects','Journey','Résumé','Contact'])[i]+'</span>';plant(a.firstChild,i);$('nav').append(a)})
- $('#skip').textContent=say('向下探索 ↓','EXPLORE ↓')
+
  scene()
  }
  $('#doll span').textContent=say('问问可非','Ask me')
@@ -135,6 +161,12 @@ async function answer(q){
  }catch{}finally{model?.destroy()}
 }
 render()
-if(home && location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
-new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['class']})
+function decorate(){
+ document.querySelectorAll('.section-title,.subpage-title,.resume-section-title').forEach((el,i)=>{
+   if(el.querySelector('canvas'))return
+   const c=document.createElement('canvas');c.className='pixel-flower';c.setAttribute('aria-hidden','true');plant(c,i%5);el.prepend(c)
+ })
+}
+decorate()
+new MutationObserver(()=>{render();decorate()}).observe(document.body,{attributes:true,attributeFilter:['class']})
 })()
