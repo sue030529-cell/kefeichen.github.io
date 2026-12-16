@@ -94,9 +94,15 @@ const translations = {
     // 爱奇艺
     "iqiyi.name": "爱奇艺（新加坡 · 全英工作环境）",
     "iqiyi.role": "海外新媒体运营实习生 · Overseas New Media Operations Intern",
-    "iqiyi.date": "2026.08 – 至今 · 新加坡",
-    "iqiyi.b1": "<strong>海外短视频内容剪辑生产：</strong>负责「瓜瓜娱乐」「韩风追追追」「韩综观察室」3 个海外娱乐账号短视频拆条剪辑，遵循港风繁体统一视觉模板，标准化完成封面、标题、字幕制作；月稳定产出 <strong>120+ 条</strong>陆剧、韩综、Kpop 剪辑片段，打造<strong>破 10w+ 播放量爆款视频 10 条+</strong>，保障各账号固定更新频次，持续输出平台所需优质内容素材。",
-    "iqiyi.b2": "<strong>多社媒渠道宣发与排期运营：</strong>高效对接内部内容需求，整理 BGM、热门话题标签等发布配套物料，完成 <strong>TikTok、YouTube、Facebook</strong> 多平台排期分发，结合各平台用户习惯定制文案与标签组合，<strong>单月落地 350+ 条内容上线执行</strong>，实现文娱内容海外常态化矩阵宣发。",
+    "iqiyi.date": "2026.08 – 2026.11 · 新加坡",
+    "iqiyi.b1": "<strong>海外短视频剪辑：</strong>负责三个娱乐账号，每月产出 <strong>120+ 条</strong>短视频，其中至少 10 条单条播放量突破 10 万。",
+    "iqiyi.b2": "<strong>多平台宣发：</strong>为 TikTok、YouTube 和 Facebook 定制文案与标签，单月发布 <strong>350+ 条内容</strong>。",
+    "iqiyi.b3": "<strong>剧集宣发策划：</strong>结合新加坡华人观众的追剧偏好，参与策划《一瓯春》宣发专题，累计曝光<strong>超过 50 万次</strong>。",
+    "iqiyi.b4": "<strong>AI 综艺制作：</strong>参与《Project Afterlife》筹备、制作和彩蛋剪辑，正片平均每集播放量<strong>超过 30 万次</strong>，账号一个月涨粉 <strong>5,000+</strong>。",
+    "resume.exp_iqiyi1": "<strong>海外短视频剪辑：</strong>负责「瓜瓜娱乐」「韩风追追追」「韩综观察室」三个海外娱乐账号的短视频拆条与剪辑，按统一的港风繁体模板制作封面、标题和字幕。每月稳定产出 <strong>120+ 条</strong>陆剧、韩综和 K-pop 片段，保障各账号按计划更新。其中 <strong>10 条以上视频的单条播放量突破 10 万</strong>。",
+    "resume.exp_iqiyi2": "<strong>多平台内容宣发：</strong>对接内部内容需求，整理背景音乐、热门话题标签等发布素材，安排 TikTok、YouTube 和 Facebook 的内容排期与分发。结合平台用户习惯，分别调整「瓜瓜娱乐」「韩风追追追」「韩综观察室」的文案与标签组合，<strong>单月发布 350+ 条内容</strong>。",
+    "resume.exp_iqiyi3": "<strong>剧集宣发策划：</strong>围绕平台独播剧《一瓯春》，梳理剧集素材、绘制人物关系图谱，拆解关键剧情节点。调研新加坡本地华人观众的追剧偏好，协助拟定每周选题、撰写内容梗概，并与剪辑和运营团队协作发布。参与策划的多个宣发专题<strong>累计曝光超过 50 万次</strong>。",
+    "resume.exp_iqiyi4": "<strong>AI 综艺制作：</strong>参与自制 AI 综艺《Project Afterlife》的前期筹备、节目制作和彩蛋剪辑。节目上线后，<strong>正片平均每集播放量超过 30 万次</strong>，带动账号<strong>一个月新增 5,000+ 名粉丝</strong>。",
 
     // GoldPulse Media
     "gp.name": "GoldPulse Media（加拿大）",
@@ -348,9 +354,15 @@ const translations = {
     // iQIYI
     "iqiyi.name": "iQIYI (Singapore · English Work Environment)",
     "iqiyi.role": "Overseas New Media Operations Intern",
-    "iqiyi.date": "Aug 2026 – Present · Singapore",
-    "iqiyi.b1": "<strong>Overseas Short Video Production:</strong> Handled video clipping and editing for 3 overseas entertainment accounts ('GuaGua Entertainment', 'Korean Wave Pursuit', 'Korean Variety Room'). Standardized cover designs, titles, and traditional Chinese subtitles; consistently produced <strong>120+ monthly clips</strong> (C-dramas, K-variety, K-pop), delivering <strong>10+ viral hits with over 100k views each</strong>.",
-    "iqiyi.b2": "<strong>Omnichannel Scheduling & Distribution:</strong> Coordinated cross-departmental content needs and curated trending hashtags and BGM. Scheduled and published content across <strong>TikTok, YouTube, and Facebook</strong> with customized copy, deploying <strong>350+ content pieces per month</strong> for sustainable global reach.",
+    "iqiyi.date": "Aug – Nov 2026 · Singapore",
+    "iqiyi.b1": "<strong>Video editing:</strong> Produced <strong>120+ clips monthly</strong> for three entertainment accounts. At least 10 videos exceeded 100,000 views each.",
+    "iqiyi.b2": "<strong>Social publishing:</strong> Adapted copy and hashtags for TikTok, YouTube and Facebook, publishing <strong>350+ posts in one month</strong>.",
+    "iqiyi.b3": "<strong>Drama promotion:</strong> Helped plan campaigns for 《一瓯春》 based on audience research in Singapore, generating <strong>over 500,000 impressions</strong>.",
+    "iqiyi.b4": "<strong>AI variety show production:</strong> Assisted with pre-production and production of <em>Project Afterlife</em> and edited bonus clips. Full episodes averaged <strong>over 300,000 views each</strong> after launch, helping the account gain <strong>5,000+ followers in one month</strong>.",
+    "resume.exp_iqiyi1": "<strong>Short-form video editing:</strong> Edited clips for three overseas entertainment accounts (瓜瓜娱乐, 韩风追追追 and 韩综观察室), using a consistent Hong Kong–style visual template with Traditional Chinese titles, covers and subtitles. Produced <strong>120+ clips per month</strong> covering Chinese dramas, Korean variety shows and K-pop. <strong>At least 10 videos surpassed 100,000 views each.</strong>",
+    "resume.exp_iqiyi2": "<strong>Social media publishing:</strong> Coordinated content requests, sourced background music and trending hashtags, and scheduled posts on TikTok, YouTube and Facebook. Tailored copy and hashtags to each account and platform, publishing <strong>350+ posts in one month</strong>.",
+    "resume.exp_iqiyi3": "<strong>Drama promotion:</strong> Organized assets, mapped character relationships and identified key plot points for the iQIYI exclusive 《一瓯春》. Researched viewing preferences among Chinese audiences in Singapore, helped develop weekly pitches and synopses, and worked with editors and channel managers to publish campaigns that generated <strong>over 500,000 combined impressions</strong>.",
+    "resume.exp_iqiyi4": "<strong>AI variety show production:</strong> Assisted with pre-production and production of <em>Project Afterlife</em> and edited bonus clips. Full episodes averaged <strong>over 300,000 views each</strong> after launch, helping the account gain <strong>5,000+ followers in one month</strong>.",
 
     // GoldPulse Media
     "gp.name": "GoldPulse Media (Canada)",
@@ -449,8 +461,6 @@ const translations = {
     "resume.p2_title": "My Dorm Store campus marketing plan", "resume.p2_role": "Marketing strategy and research", "resume.p2_badge": "Brand research 🌸", "resume.p2_desc": "Created a market research plan and 2025 growth model, including a sales growth target of 20%, funnel budget, and Wix landing page redesign.",
     "resume.p3_title": "In Another Bloom · AI animated short", "resume.p3_role": "Independent director and visual creator", "resume.p3_badge": "Independent film ✨", "resume.p3_desc": "Wrote and produced the short, coordinating the script, AI prompts, character continuity, and sound and picture timing.",
     "resume.lead_header": "<span>🤝</span> Campus Leadership & Activities", "resume.lead1_title": "University of Toronto Chinese Students and Scholars Association", "resume.lead1_role": "Academic Affairs · Core Member", "resume.lead1_badge": "Student leadership", "resume.lead1_desc": "Helped organize academic seminars, course selection sessions, and peer support for new students.", "resume.lead2_title": "University of Toronto Chinese Students and Scholars Association", "resume.lead2_role": "Events · Planning Coordinator", "resume.lead2_badge": "Event planning", "resume.lead2_desc": "Coordinated teams, sponsors, and on-site operations for campus cultural events and the Mid-Autumn Festival celebration.",
-    "resume.exp_iqiyi1": "<strong>Short-form video production:</strong> Edited clips for three overseas entertainment accounts and prepared covers, titles, and subtitles using a consistent visual template. Produced <strong>120+ clips per month</strong>, including <strong>10+ videos with over 100,000 views</strong>.",
-    "resume.exp_iqiyi2": "<strong>Social media publishing:</strong> Prepared music, hashtags, and copy, then scheduled posts across <strong>TikTok, YouTube, and Facebook</strong>. Published <strong>350+ posts in one month</strong>, adapting copy and tags for each platform.",
     "resume.exp_gp1": "<strong>Brand identity:</strong> Planned visual assets for solproperties, including its logo, animated stickers, and social media graphics. After the redesign, posts received <strong>3,000+ views</strong>; engagement rose <strong>5%</strong> and the account gained <strong>1,200 followers in three months</strong>.",
     "resume.exp_gp2": "<strong>Campaign planning:</strong> Researched the overseas property market and competitors, helped develop campaign plans, and followed projects through delivery. Supported the on-time delivery of <strong>three client projects</strong>.",
     "resume.exp_gp3": "<strong>Performance analysis:</strong> Reviewed reach, engagement, and conversion data to identify areas for improvement and inform later content and publishing plans.",
