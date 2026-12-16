@@ -57,11 +57,11 @@ dialog aside{overscroll-behavior:contain;max-height:min(65dvh,calc(100dvh - 160p
 @media(max-height:720px){nav{bottom:16%}#enter{bottom:3%;font-size:12px;padding:5px 10px}}
 @media(max-height:560px){nav{bottom:19%;width:89%}nav canvas{width:min(16vw,30vh)}dialog #doll{width:45px;right:3px;bottom:3px}dialog #doll span{display:none}#enter{padding:2px 8px;bottom:3%}dialog aside{bottom:12px;right:55px;width:min(340px,75vw);max-height:calc(100dvh - 24px)}}
 @media(prefers-reduced-motion:reduce){#enter svg{animation:none}}
-#moves{display:flex;gap:6px;margin:12px 0}#moves button{flex:1;background:#f3e8ff;padding:7px 2px;border:2px solid #462e56;box-shadow:2px 2px #462e56;font-size:13px}#moves button:is(:hover,.playing){background:#ffb7d5;transform:translateY(-2px)}#doll:hover canvas{filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white)}aside{bottom:162px}@media(max-width:760px){aside{bottom:123px}dialog aside{bottom:118px}}@media(max-height:560px){aside,dialog aside{right:78px;bottom:10px;max-height:90dvh;width:min(340px,72vw)}}
+#doll:hover canvas{filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white)}aside{bottom:162px}@media(max-width:760px){aside{bottom:123px}dialog aside{bottom:118px}}@media(max-height:560px){aside,dialog aside{right:78px;bottom:10px;max-height:90dvh;width:min(340px,72vw)}}
 </style>
 ${home?'<dialog aria-labelledby="headline"><section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1 id="headline"></h1><nav></nav><a id="enter" class="box" href="#about"><span></span><svg aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path fill="currentColor" d="M0 7h15V4h-3V1h5v3h3v3h4v4h-4v3h-3v3h-5v-3h3v-3H0z"/></svg></a></section></dialog>':''}
 <button id="doll" aria-expanded="false"><span class="box"></span><canvas></canvas></button>
-<aside hidden><button id="close" aria-label="关闭 Close">×</button>✿ SUSAN · GUIDE<div id="moves"><button></button><button></button><button></button></div><article aria-live="polite"></article><div id="quick"></div><form><input maxlength="150" required aria-label="提问 Ask Susan"><button aria-label="发送 Send">➤</button></form></aside>`
+<aside hidden><button id="close" aria-label="关闭 Close">×</button>✿ SUSAN · GUIDE<article aria-live="polite"></article><div id="quick"></div><form><input maxlength="150" required aria-label="提问 Ask Susan"><button aria-label="发送 Send">➤</button></form></aside>`
 const $=s=>ui.querySelector(s),ink='#462e56'
 function pen(c,w,h){
  c.width=w;c.height=h;let ctx=c.getContext('2d')
@@ -156,12 +156,85 @@ const head=document.createElement('canvas')
 head.width=30;head.height=17;head.getContext('2d').putImageData(rest,0,0)
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 let nextPose=0, animation=0
+// One pirouette: plié, rise onto the supporting toe, spot, open and land.
+function pirouette(t,line){
+ const clamp=n=>Math.max(0,Math.min(1,n))
+ const smooth=n=>{n=clamp(n);return n*n*(3-2*n)}
+ const turn=smooth((t-.16)/.68),angle=turn*Math.PI*2
+ const front=Math.cos(angle),side=Math.sin(angle)
+ const rise=smooth((t-.08)/.18)-smooth((t-.78)/.18)
+ const bend=Math.round(2*Math.max(0,1-Math.abs(t-.09)/.09,1-Math.abs(t-.91)/.09))
+ const x=14,y=bend-Math.round(rise),dark='#30263c',hair='#42384d',skin='#ffdbbd'
+ ctx.clearRect(0,0,30,34)
+ function limb(ax,ay,bx,by,cx,cy,col,w){
+   for(const size of [w+2,w]){
+     const c=size===w?col:dark
+     line(ax,ay,bx,by,size,c);line(bx,by,cx,cy,size,c)
+   }
+ }
+ const support=x-Math.round(3*(1-rise)),knee=x+Math.round((3+4*rise)*front+2*side)
+ limb(x-1,24,support-bend,28,support,32,skin,2)
+ r(support-1,31,3,3,dark);r(support,31,1,2,'#fb91ae')
+ const toe=x+Math.round((3-2*rise)*front),ty=32-Math.round(4*rise)
+ limb(x+2,24,knee,28-2*rise,toe,ty,skin,2)
+ r(toe-1,ty,3,2,dark);r(toe,ty,1,1,'#ff97b8')
+ // The hem opens as rotation picks up. Pleats travel across the skirt.
+ const flare=Math.sin(turn*Math.PI)
+ for(let j=0;j<=7;j++){
+   const width=4+Math.round(j*(.7+.6*flare))
+   for(let u=-width;u<=width;u++){
+     const h=21+y+j-Math.round((flare*3+rise)*j/7)-Math.round(flare*2*(u/width)**2)
+     r(x+u,h,1,2,Math.abs(u)===width?dark:Math.sin(u*1.1-angle*3)>.55?'#bcbce6':'#fffdfa')
+     if(j===7)r(x+u,h+1,1,1,dark)
+   }
+ }
+ r(9,15+y,11,7,dark);r(10,16+y,9,5,hair)
+ if(front>0)r(12+side*3,16+y,Math.max(1,Math.round(5*front)),6,'#fffdfa')
+ for(const d of [-1,1].sort((a,b)=>(b-a)*side)){
+   const arm=1-rise,ex=x+d*(8+2*arm)*front+side*3,ey=18+y+arm
+   const wrist=x+d*(1+11*arm)*front+side*7*rise
+   if(front<-.25&&rise>.8)continue
+   limb(x+d*4*front,17+y,ex,ey,wrist,19+y-3*arm,hair,3)
+   r(wrist-1,18+y-3*arm,3,2,skin)
+ }
+ const yaw=smooth((turn-.16)/.68)*Math.PI*2,f=Math.cos(yaw),s=Math.sin(yaw)
+ const offset=Math.round(s*6)
+ if(f>.95)ctx.drawImage(head,1,y)
+ else{
+   for(let j=0;j<17;j++){
+     const w=[3,5,6,7,8,8,9,9,9,9,9,9,9,9,9,8,7][j]
+     r(x-w,j+1+y,2*w+1,1,dark);r(x-w+1,j+1+y,2*w-1,1,hair)
+     if(j>5&&j<15&&f>-.45){
+       const a=Math.min(7,Math.round(4+3*f)),lo=Math.max(-8,offset-a+Math.max(0,10-j)),hi=Math.min(8,offset+a)
+       r(x+lo,j+y+1,hi-lo+1,1,skin)
+     }
+   }
+   r(8,5+y,3,1,'#736481');r(10,4+y,2,1,'#736481')
+   if(f>-.25){
+     for(const d of [-1,1]){
+       const eye=offset+d*3
+       if(Math.abs(eye)>7)continue
+       r(x+eye,11+y,2,2,dark);r(x+eye,13+y,2,1,'#ff999d')
+     }
+     r(x+offset,14+y,2,1,'#f16b8b')
+   }else{
+     for(let j=-1;j<=1;j++)line(14+j*4,8+y,14+j*5,16+y,1,'#574960')
+   }
+   if(s<.6){const pin=x+Math.round(f*6+s*3);r(pin-2,6+y,5,2,'#ff6091');r(pin-1,5+y,3,4,'#ff6091');r(pin,6+y,1,1,'#ffe465')}
+ }
+ for(let j=0;j<4;j++){
+   const a=angle+j*Math.PI/2,px=14+Math.cos(a)*13,py=19+Math.sin(a)*5
+   if(Math.abs(px-14)>9&&rise>.5){r(px-1,py,3,1,'#ff7da8');r(px,py-1,1,3,'#ffce42')}
+ }
+}
+
 function poseFrame(kind,t){
- const dance=kind===0,bow=kind===1,wave=kind===2
- const ease=Math.min(1,t*6,(1-t)*6),beat=Math.sin(6*Math.PI*t)*ease
+ if(kind===0)return pirouette(t,stroke)
+ const bow=kind===1,wave=kind===2
+ const ease=Math.min(1,t*6,(1-t)*6)
  const dip=bow?Math.pow(Math.sin(Math.PI*t),1.5):0
- const dx=Math.round(dance?beat*3:wave?-ease:-dip)
- const dy=Math.round(dip*3-(dance?Math.abs(beat)*2:0))
+ const dx=Math.round(wave?-ease:-dip)
+ const dy=Math.round(dip*3)
  const x=13+dx,y=dy,outline='#30263c',black='#42384d',skin='#ffdbbd',white='#fffdfa'
  ctx.clearRect(0,0,30,34)
  function stroke(a,b,c,d,w,color){
@@ -169,9 +242,8 @@ function poseFrame(kind,t){
    for(let j=0;j<=n;j++)r(a+(c-a)*j/n-Math.floor(w/2),b+(d-b)*j/n-Math.floor(w/2),w,w,color)
  }
  for(let side of [-1,1]){
-   const kick=dance?Math.max(0,side*beat):0
-   const foot=13+side*3+Math.round(side*kick*6+dip*(side===1?-5:0))
-   const ground=32-Math.round(kick*4+(side===1?dip:0))
+   const foot=13+side*3+Math.round(dip*(side===1?-5:0))
+   const ground=32-Math.round((side===1?dip:0))
    stroke(x+side*3,26+y,foot,ground,4,outline)
    stroke(x+side*3,26+y,foot,ground,2,skin)
    r(foot-2,ground-1,5,3,outline);r(foot-1,ground-1,3,1,'#775875')
@@ -180,7 +252,7 @@ function poseFrame(kind,t){
  const spread=Math.round(4*dip)
  for(let j=0;j<12;j++){
    const w=3+Math.floor(j*.48)+Math.round(spread*j/11)
-   const mid=x-Math.round((dance?beat*2:0)*j/11)
+   const mid=x
    const row=17+y+j-Math.round(dip*j/11)
    for(let k=-w;k<=w;k++){
      let lift=Math.round(dip*Math.max(0,Math.abs(k)-4)*.52)
@@ -192,7 +264,6 @@ function poseFrame(kind,t){
    r(x+(side===1?3:-7),17+y,5,bow?6:8,black)
    stroke(x+side*3,17+y,x+side*4,23+y,1,'#776384')
    let a=x+side*6,b=18+y,c=x+side*9,d=23+y
-   if(dance){c=x+side*11;d=18+y-Math.round(side*beat*7)}
    if(bow){c=x+side*(9+Math.round(dip*3));d=24+y-Math.round(dip*4)}
    if(wave&&side===1){c=25+Math.round(2*Math.sin(t*Math.PI*10));d=12}
    const elbow=Math.round((a+c)/2)+side,ey=Math.round((b+d)/2)+(bow?0:2)
@@ -212,23 +283,20 @@ function poseFrame(kind,t){
  for(let j=0;j<3;j++){
    const f=(t*2+j/3)%1,u=j===1?26:1+j,v=Math.round(14-f*12)
    const color=['#ff5085','#d38719','#994dc6'][j]
-   if(dance){r(u,v,1,4,color);r(u-2,v+3,3,2,color);r(u,v,3,1,color)}
-   else if(wave){r(u-1,v,1,1,color);r(u+1,v,1,1,color);r(u-1,v+1,3,1,color);r(u,v+2,1,1,color)}
+   if(wave){r(u-1,v,1,1,color);r(u+1,v,1,1,color);r(u-1,v+1,3,1,color);r(u,v+2,1,1,color)}
    else {r(u-1,v,3,1,color);r(u,v-2,1,5,color)}
  }
 }
 function perform(kind){
  cancelAnimationFrame(animation)
  nextPose=(kind+1)%3
- const buttons=[...$('#moves').children]
- buttons.forEach((b,i)=>b.classList.toggle('playing',i===kind))
- const start=performance.now(),duration=calm.matches?900:[1950,1750,1500][kind]
+ const start=performance.now(),duration=calm.matches?900:[2240,1750,1500][kind]
  let last=-1
  function step(now){
    const t=Math.max(0,(now-start)/duration)
-   if(t>=1){ctx.putImageData(rest,0,0);buttons[kind].classList.remove('playing');return}
-   const frame=Math.floor(t*duration/85)
-   if(frame!==last){poseFrame(kind,calm.matches?[.09,.5,.36][kind]:t);last=frame}
+   if(t>=1){ctx.putImageData(rest,0,0);return}
+   const frame=Math.floor(t*duration/(kind===0?52:85))
+   if(frame!==last){poseFrame(kind,calm.matches?[.23,.5,.36][kind]:t);last=frame}
    animation=requestAnimationFrame(step)
  }
  step(start)
@@ -279,10 +347,6 @@ function render(){
 
  scene()
  }
- ;[...$('#moves').children].forEach((button,i)=>{
-   button.textContent=say(['♫ 跳舞','♛ 公主礼','♡ 挥手'],['♫ Dance','♛ Curtsy','♡ Wave'])[i]
-   button.onclick=()=>perform(i)
- })
  $('#doll').setAttribute('aria-label',say('可非表演和问答','Susan’s poses and chat'))
  $('#doll span').textContent=say('问问可非','Ask me')
  $('input').placeholder=say('想了解哪个项目？','Ask about a project')
