@@ -587,12 +587,39 @@ function renderChannels(lang) {
    if(!links){links=document.createElement('div');links.id='iq-links';links.style.cssText='display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 6px';list.after(links)}
    links.innerHTML='<a class="btn btn-primary" href="Gallery.html#channels">'+t('查看运营账号','Explore channels')+' →</a><a class="btn btn-secondary" href="Gallery.html#broadcasts">'+t('查看代表作品','Featured work')+' →</a>'
  }
+ const instagram='https://www.instagram.com/thesolproperties/'
+ const work=document.querySelector('[data-i18n="resume.exp_gp1"]')?.closest('ul')
+ if(work){
+   let button=document.getElementById('sol-link')
+   if(!button){
+     button=document.createElement('a')
+     button.id='sol-link';button.href=instagram;button.target='_blank';button.rel='noopener noreferrer'
+     button.className='btn btn-secondary';button.style.cssText='margin:16px 0 6px;max-width:100%;white-space:normal'
+     work.after(button)
+   }
+   button.textContent=t('查看品牌运营账号 ↗','View brand Instagram ↗')
+ }
  if(!anchor)return
  let wall=document.querySelector('#channels')
  if(!wall){
    wall=document.createElement('section');wall.id='channels';anchor.before(wall)
    const css=document.createElement('style')
    css.textContent=`
+   #channels .case-label{display:block;font:800 16px/1.6 var(--font-mono);margin:26px 0 0;color:#82365e}
+   #sol-properties{scroll-margin-top:145px;display:grid;grid-template-columns: minmax(245px,34%) 1fr;align-items:center;gap:5%;margin-top:20px;border:3px solid #462e56;box-shadow:5px 5px #462e56;padding:30px 5%;background:#fffbef}
+   #sol-properties .phone{display:block;width:min(100%,246px);justify-self:center;border:4px solid #462e56;border-radius:20px;background:#c9b5f8;box-shadow:5px 5px #462e56;color:#462e56;text-decoration:none;text-align:center;padding:10px 9px;font:bold 13px monospace}
+   #sol-properties .phone:before,#sol-properties .phone:after{content:'';display:block;margin:0 auto 9px;background:#462e56;width:44px;height:5px;border-radius:3px}
+   #sol-properties .phone:after{margin:10px auto 0}
+   #sol-properties .feed{background:white;border:2px solid;padding:11px 6px}
+   #sol-properties .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 0}
+   #sol-properties svg{width:100%;transition:transform .15s steps(3)}
+   #sol-properties svg:hover{transform:scale(1.22);outline:2px solid #462e56;position:relative;z-index:1}
+   #sol-properties .phone:hover{background:#ffaed2}
+   #channels #sol-properties h3{font:900 clamp(24px,3vw,38px)/1.25 var(--font-mono);margin:10px 0;text-shadow:2px 3px #ffbdd6}
+   #sol-properties .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+   #sol-properties .results span{border-top:2px solid #462e56;padding-top:10px;font-size:14px;line-height:1.45}
+   #sol-properties .results b{display:block;font:900 clamp(21px,2vw,30px) var(--font-mono);color:#9a315f}
+   @media(max-width:800px){#sol-properties{grid-template-columns:1fr;gap:25px;padding:24px 16px}#sol-properties .results span{font-size:12px;overflow-wrap:anywhere}#sol-properties .btn{max-width:100%;white-space:normal}#sol-properties .phone{width:210px}}
    #channels,#broadcasts{scroll-margin-top:130px}
    #channels{padding:32px 0 64px;color:#462e56}
    #channels h2{font:900 clamp(24px,3vw,39px)/1.3 var(--font-mono);margin:18px 0 10px;text-shadow:2px 3px #ffb6d3}
@@ -622,8 +649,9 @@ function renderChannels(lang) {
  }
  const attrs='target="_blank" rel="noopener noreferrer"'
  const accounts=[['瓜瓜娱乐','talkontrend','#ffb4d2','M1 3h3V1h4v2h2V1h4v2h3v5h-2v2h-2v2h-2v2H7v-2H5v-2H3V8H1z'],['韩风追追追','hallyufanclub','#aaddff','M7 0h3v4h2v2h5v3h-3v2h-2v5H9v-3H7v3H4v-5H2V9H0V6h5V4h2z'],['韩综观察室','kiwicat11','#ccb3ff','M2 1h3v2h2v2h4V3h2V1h3v12h-2v2H4v-2H2z M5 8v2h2V8z M11 8v2h2V8z M8 11v1h2v-1z']]
- wall.innerHTML=`<span class="section-tag">iQIYI · TIKTOK</span>
- <h2>${t('海外社交媒体运营','Social media at iQIYI')}</h2>
+ wall.innerHTML=`<span class="section-tag">SOCIAL MEDIA</span>
+ <h2>${t('海外社交媒体运营','International Social Media')}</h2>
+ <span class="case-label">01 / iQIYI · TikTok</span>
  <div class="tv-row">${accounts.map(([name,id,color,path],i)=>`<a class="tv" style="--shell:${color}" href="https://www.tiktok.com/@${id}" ${attrs}>
  <div class="screen"><svg width="48" height="44" viewBox="0 0 18 16" aria-hidden="true" shape-rendering="crispEdges"><path d="${path}" fill-rule="evenodd" fill="${['#ff689e','#ffbb39','#ac8af6'][i]}"/></svg><b>${name}</b><small>@${id}</small></div>
  <div class="dial" aria-hidden="true"><i></i></div><strong><span>CH 0${i+1}</span>${t('查看 TikTok 账号','Open TikTok')} ↗</strong></a>`).join('')}</div>
@@ -634,5 +662,24 @@ function renderChannels(lang) {
  <strong>${t('观看爱奇艺官方代表视频','Watch the featured iQIYI video')} ↗</strong></a>
  <a href="https://www.tiktok.com/@projectafterlifetv" ${attrs}><small>02 / ${t('AI 综艺制作','AI variety production')}</small><b>Project Afterlife</b>
  <span>${t('我参与节目前期筹备、制作和彩蛋剪辑。正片平均每集播放量超过 30 万次，节目账号一个月新增 5,000+ 名粉丝。','I assisted with pre-production and production and edited bonus clips. Full episodes averaged over 300,000 views, and the account gained 5,000+ followers in one month.')}</span>
- <strong>${t('查看节目 TikTok 账号','Open the show on TikTok')} ↗</strong></a></div>`
+ <strong>${t('查看节目 TikTok 账号','Open the show on TikTok')} ↗</strong></a></div>
+ <span class="case-label">02 / GoldPulse Media · Instagram</span>
+ <article id="sol-properties">
+   <a class="phone" href="${instagram}" ${attrs} aria-label="SOL Properties Instagram ↗">
+     <div class="feed">@thesolproperties
+       <div class="tiles" aria-hidden="true">${['#99dafa','#ffbfcb','#ffe18c','#b7e1cb','#cab9fa','#ffcfaa','#ffd9eb','#a4d6fb','#ffdf9e'].map((color,i)=>{
+         const roof=i%3===0?'M2 10h2V8h2V6h2V4h2v2h2v2h2v2h2v2H2z':i%3===1?'M3 5h10v8H3z':'M2 9h5V5h7v8H2z'
+         return `<svg viewBox="0 0 18 18" shape-rendering="crispEdges"><rect width="18" height="18" fill="${color}"/><rect x="${i%2?2:13}" y="2" width="3" height="3" fill="#fff9d7"/><path fill="#6c5381" d="${roof}"/><path fill="#fff2ce" d="M4 11h10v6H4z"/><path fill="#613e69" d="M5 12h2v2H5zM11 12h2v2h-2zM8 13h2v4H8z"/><path fill="#629c83" d="M0 16h18v2H0zM1 13h2v3H1zM15 14h3v2h-3z"/>${i%3?'<path fill="#fff2ce" d="M8 7h2v2H8zM11 7h2v2h-2z"/>':''}</svg>`
+       }).join('')}</div>
+       ${t('像素示意图 · 访问主页 ↗','Pixel illustration · Visit ↗')}
+     </div>
+   </a>
+   <div><small>${t('加拿大 · 房地产品牌营销','CANADA · REAL ESTATE MARKETING')}</small>
+   <h3>SOL Properties</h3>
+   <p>${t('在 GoldPulse Media 实习期间，我参与运营 SOL Properties 的 Instagram 账号，负责品牌标志、动态贴纸和帖子封面设计，并根据触达与互动数据调整选题和视觉风格。','At GoldPulse Media, I helped manage the SOL Properties Instagram account. I designed the logo, animated stickers and post covers, then used reach and engagement data to refine topics and visuals.')}</p>
+   <div class="results">${[['3,000+','单篇封面浏览量','Views per cover'],['+5%','互动率提升','Engagement rate lift'],['1,200+','三个月净增粉丝','Net new followers in 3 months']].map(([n,cn,en])=>`<span><b>${n}</b>${t(cn,en)}</span>`).join('')}</div>
+   <a class="btn btn-primary" href="${instagram}" ${attrs}>${t('查看 Instagram 账号','View Instagram profile')} ↗</a>
+   </div>
+ </article>
+`
 }
