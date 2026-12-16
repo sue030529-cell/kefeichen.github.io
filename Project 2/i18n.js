@@ -178,7 +178,6 @@ const translations = {
     "resume.sidebar_title": "新加坡国立大学 · 战略传播硕士在读",
     "resume.sidebar_intro": "热衷于在多媒体语境下构筑动人叙事，精通跨国海外新媒体矩阵运营、品牌战略全案策划、生成式 AI 动漫短片创作及以人为本的用户体验设计。",
     "resume.btn_email": "✉ 电子邮箱联系",
-    "resume.btn_linkedin": "领英主页 LinkedIn ↗",
 
     "resume.skills_title": "专业技能与工具矩阵 🎀",
     "resume.skill_g1": "🌸 品牌与战略策划",
@@ -438,7 +437,6 @@ const translations = {
     "resume.sidebar_title": "Master of Communication at NUS",
     "resume.sidebar_intro": "Passionate about crafting compelling brand narratives across multimedia channels, with expertise in global social media operations, brand strategy, AI video creation, and human-centered UX design.",
     "resume.btn_email": "✉ Email Susan",
-    "resume.btn_linkedin": "LinkedIn Profile ↗",
 
     "resume.skills_title": "Skills & Technical Stack 🎀",
     "resume.skill_g1": "🌸 Brand & Marketing Strategy",
@@ -611,7 +609,7 @@ function renderChannels(lang) {
    #sol-properties .phone:before,#sol-properties .phone:after{content:'';display:block;margin:0 auto 9px;background:#462e56;width:44px;height:5px;border-radius:3px}
    #sol-properties .phone:after{margin:10px auto 0}
    #sol-properties .feed{background:white;border:2px solid;padding:11px 6px}
-   #sol-properties .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 0}
+   #sol-properties .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 0 0}
    #sol-properties svg{width:100%;transition:transform .15s steps(3)}
    #sol-properties svg:hover{transform:scale(1.22);outline:2px solid #462e56;position:relative;z-index:1}
    #sol-properties .phone:hover{background:#ffaed2}
@@ -671,7 +669,6 @@ function renderChannels(lang) {
          const roof=i%3===0?'M2 10h2V8h2V6h2V4h2v2h2v2h2v2h2v2H2z':i%3===1?'M3 5h10v8H3z':'M2 9h5V5h7v8H2z'
          return `<svg viewBox="0 0 18 18" shape-rendering="crispEdges"><rect width="18" height="18" fill="${color}"/><rect x="${i%2?2:13}" y="2" width="3" height="3" fill="#fff9d7"/><path fill="#6c5381" d="${roof}"/><path fill="#fff2ce" d="M4 11h10v6H4z"/><path fill="#613e69" d="M5 12h2v2H5zM11 12h2v2h-2zM8 13h2v4H8z"/><path fill="#629c83" d="M0 16h18v2H0zM1 13h2v3H1zM15 14h3v2h-3z"/>${i%3?'<path fill="#fff2ce" d="M8 7h2v2H8zM11 7h2v2h-2z"/>':''}</svg>`
        }).join('')}</div>
-       ${t('像素示意图 · 访问主页 ↗','Pixel illustration · Visit ↗')}
      </div>
    </a>
    <div><small>${t('加拿大 · 房地产品牌营销','CANADA · REAL ESTATE MARKETING')}</small>
