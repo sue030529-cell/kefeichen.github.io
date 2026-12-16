@@ -19,7 +19,15 @@ p{margin:0}section p{margin-top:25px;font-size:16px;letter-spacing:2px;color:var
 nav{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:min(86%,1170px);display:grid;grid-template-columns:repeat(5,1fr)}
 nav a{display:grid;justify-items:center;align-content:end;gap:10px}
 nav canvas{width:min(16vw,27svh,216px);transition:transform .18s steps(4)}
-nav a:is(:hover,:focus-visible) canvas{transform:translateY(-14px) rotate(-5deg) scale(1.08)}
+nav .sprout{position:relative;transform-origin:50% 95%;transition:transform .2s steps(5);pointer-events:none}
+nav .sprout canvas+canvas{position:absolute;inset:0;transform-origin:50% 61%;animation:breeze var(--period) steps(9) var(--offset) infinite}
+@keyframes breeze{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scaleY(1.035)}}
+@media(prefers-reduced-motion:no-preference){
+ nav a:is(:hover,:focus-visible) .sprout{transform:translateY(-4%) scale(1.06)}
+ nav a:is(:hover,:focus-visible) .sprout canvas+canvas{animation:none;transform:rotate(var(--lean,-5deg)) scale(1.09)}
+}
+.sprout i{position:absolute;top:25%;width:6%;aspect-ratio:1;clip-path:polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%)}
+
 nav span{min-width:105px;letter-spacing:1px}
 nav a:is(:hover,:focus-visible) span,.box:hover{background:#ffb7d2}
 
@@ -80,6 +88,55 @@ function plant(c,i){
  for(let j=0;j<21;j++){let w=j<6?17:15-Math.floor(j/5);r(32-w,39+j,w*2,1,ink);if(j!==0&&j!==5&&j<19){r(34-w,39+j,w*2-4,1,pot);r(36-w,39+j,2,1,'#fff4d2');r(27+w,39+j,3,1,'#b65a7955')}}
  r(28,49,3,3,ink);r(33,49,3,3,ink);r(29,51,6,2,ink);r(31,53,2,2,ink)
 }
+// Keep the ceramic pot grounded while the stems sway from the rim.
+function animatePlant(link,index){
+ const pot=link.firstChild,wrap=document.createElement('div'),flowers=document.createElement('canvas')
+ wrap.className='sprout'
+ link.prepend(wrap)
+ wrap.append(pot,flowers)
+ flowers.width=flowers.height=64
+ flowers.getContext('2d').drawImage(pot,0,0,64,39,0,0,64,39)
+ pot.getContext('2d').clearRect(0,0,64,39)
+ wrap.style.setProperty('--period',[3.6,4.3,3.1,4.7,3.9][index]+'s')
+ wrap.style.setProperty('--offset',(-index*1.37)+'s')
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+ function scatter(count){
+   if(quiet.matches)return
+   for(let j=0;j<count;j++){
+     const petal=document.createElement('i')
+     petal.style.background=[['#ff659b','#ffb6d5'],['#ffac23','#fff692'],['#a777f5','#f7d8ff'],['#ff7046','#ffcb84'],['#fffbeb','#fff089']][index][j%2]
+     petal.style.left=(35+Math.random()*30)+'%'
+     wrap.append(petal)
+     const x=(j%2?1:-1)*wrap.offsetWidth*(.15+Math.random()*.36)
+     const y=wrap.offsetWidth*(.16+Math.random()*.32)
+     const flight=petal.animate([{transform:'scale(.4)'},{transform:'translate('+x*.65+'px,'+(-y)+'px) rotate(90deg)',offset:.52},{transform:'translate('+x+'px,12px) rotate(220deg)',opacity:0}],{duration:count>5?460:820,easing:'steps(12)'})
+     flight.onfinish=()=>petal.remove()
+   }
+ }
+ function greet(){if(!quiet.matches)scatter(4)}
+ link.onpointerenter=e=>{if(e.pointerType!=='touch')greet()}
+ link.onfocus=()=>{if(link.matches(':focus-visible'))greet()}
+ link.onpointermove=e=>{
+   if(quiet.matches||e.pointerType==='touch')return
+   const box=link.getBoundingClientRect()
+   wrap.style.setProperty('--lean',((e.clientX-box.left)/box.width-.5)*19+'deg')
+ }
+ link.onpointerleave=()=>wrap.style.removeProperty('--lean')
+ link.onclick=e=>{
+   if(quiet.matches||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if(picking)return
+   picking=true
+   scatter(12)
+   wrap.animate([{transform:'scale(1.09,.86)'},{transform:'translateY(-13%) scale(.96,1.12)',offset:.54},{transform:'none'}],{duration:310,easing:'steps(8)'})
+   setTimeout(()=>{
+     picking=false
+     if(link.isConnected&&$('dialog').open)location.assign(link.href)
+   },315)
+ }
+}
+let picking=false
+
 function scene(){
  let c=$('#sky'),w=Math.ceil(c.clientWidth/4),h=Math.ceil(c.clientHeight/4),r=pen(c,w,h),seed=32,rand=()=> (seed=seed*16807%2147483647)/2147483647
  for(let j=0;j<11;j++){let x=rand()*w,y=rand()*h*.55;if(x>w*.18&&x<w*.82&&y<h*.4)continue
@@ -133,7 +190,7 @@ function render(){
  $('h1').innerHTML=say('<small>✦ SUSAN’S GARDEN ✦</small>欢迎来到<em>陈可非</em>的花园','<small>✦ WELCOME TO ✦</small><em>Susan’s</em> Garden')+'<p>'+say('点击一盆花，认识我多一点','Pick a flower to explore')+'</p>'
  $('nav').replaceChildren()
  ;['#about','Gallery.html','#experience','Resume.html','Contact.html'].forEach((href,i)=>{
- let a=document.createElement('a');a.href=href;a.innerHTML='<canvas></canvas><span>'+say(['关于我','作品集','成长经历','个人简历','联系我'],['About','Projects','Journey','Résumé','Contact'])[i]+'</span>';plant(a.firstChild,i);$('nav').append(a)})
+ let a=document.createElement('a');a.href=href;a.innerHTML='<canvas></canvas><span>'+say(['关于我','作品集','成长经历','个人简历','联系我'],['About','Projects','Journey','Résumé','Contact'])[i]+'</span>';plant(a.firstChild,i);animatePlant(a,i);$('nav').append(a)})
 
  scene()
  }
