@@ -509,6 +509,18 @@ function applyTranslations(lang) {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) {
       el.innerHTML = dict[key];
+      if (lang === 'zh' && el.matches('.timeline-title,.timeline-institution')) {
+        const text = el.textContent.trim()
+        const pair = text.match(/^(.+?) (?:· |\()([A-Za-z][^()]*?)\)?(》?)$/)
+        const brand = text.match(/^(Maison Margiela|My Dorm Store) (.+)$/)
+        if (pair || brand) {
+          const english = document.createElement('span')
+          english.lang = 'en'
+          english.textContent = pair ? pair[2] : brand[1]
+          english.style.cssText = 'display:block;margin-top:4px;font:500 14px/1.4 system-ui,sans-serif;color:#695773;letter-spacing:0;text-wrap:balance'
+          el.replaceChildren(pair ? pair[1] + pair[3] : brand[2], english)
+        }
+      }
     }
   });
 
