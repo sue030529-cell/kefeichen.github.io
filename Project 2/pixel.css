@@ -48,3 +48,13 @@ body{background:linear-gradient(90deg,#bc9cd326 1px,transparent 1px) 0 0/24px 24
  .resume-main .timeline-header{grid-template-columns:minmax(0,1fr);gap:8px}
  .timeline-header .timeline-badge{grid-area:3/1;padding:4px 9px}
 }
+
+/* Resume skill matrix */
+.resume-sidebar .sidebar-card:has(.skills-group){padding:26px clamp(16px,2vw,25px) 30px;container-type:inline-size}
+.resume-sidebar .skills-group{margin-top:22px}
+.resume-sidebar .skills-group+.skills-group{border-top:2px dashed #d6c6de;padding-top:20px}
+.resume-sidebar .skills-group-title{line-height:1.5;margin:0 0 12px;letter-spacing:.035em}
+.resume-sidebar .skills-pills-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 11px;grid-auto-rows:minmax(42px,auto)}
+.resume-sidebar .skills-pills-list .tag-pill{min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 5px;line-height:1.4;letter-spacing:0;font:700 13px/1.4 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;box-shadow:2px 2px #462e56!important}
+.skills-pills-list .tag-featured,.skills-group:last-child .skills-pills-list .tag-pill{grid-column:1/-1}
+@container(max-width:265px){.resume-sidebar .skills-pills-list{grid-template-columns:minmax(0,1fr)}}
