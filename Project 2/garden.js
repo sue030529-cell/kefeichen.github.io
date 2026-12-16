@@ -1,0 +1,140 @@
+(()=>{
+const home=document.querySelector('.home-hero'),root=document.createElement('div')
+document.body.prepend(root)
+const ui=root.attachShadow({mode:'open'})
+ui.innerHTML=`<style>
+:host{--ink:#462e56;color:var(--ink);font:600 15px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}button,a,input{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0}
+canvas{image-rendering:pixelated;display:block;width:100%}
+section{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:650px;text-align:center;background:linear-gradient(#a9dafa,#e2deff 39%,#ffdce5 67%)}
+#sky{position:absolute;inset:0;height:100%;z-index:-1}
+header{display:flex;align-items:center;justify-content:space-between;margin:clamp(18px,3vw,44px);font:bold 15px monospace;letter-spacing:2px}
+header b{color:#db376b;font-size:23px;letter-spacing:4px;text-shadow:2px 2px white}
+.box,nav span,aside,input{border:3px solid var(--ink);background:#fff9ec;box-shadow:0 4px var(--ink),inset 0 -4px #ffd7d9;padding:8px 16px;border-radius:6px}
+h1{position:absolute;top:16%;width:100%;margin:0;font:1000 clamp(44px,6.1vw,106px)/1.25 system-ui;letter-spacing:.04em;color:#fff9ea;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 6px var(--ink),0 11px #f891b7}
+h1 small{display:block;font:bold clamp(13px,1.4vw,21px) monospace;letter-spacing:.18em;color:var(--ink);-webkit-text-stroke:0;text-shadow:1px 2px #fff;margin-bottom:18px}
+h1 em{font-style:normal;color:#ff91b6}
+p{margin:0}section p{margin-top:25px;font-size:16px;letter-spacing:2px;color:var(--ink);text-shadow:none;-webkit-text-stroke:0}
+nav{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:min(86%,1170px);display:grid;grid-template-columns:repeat(5,1fr)}
+nav a{display:grid;justify-items:center;align-content:end;gap:10px}
+nav canvas{width:min(16vw,27svh,216px);transition:transform .18s steps(4)}
+nav a:is(:hover,:focus-visible) canvas{transform:translateY(-14px) rotate(-5deg) scale(1.08)}
+nav span{min-width:105px;letter-spacing:1px}
+nav a:is(:hover,:focus-visible) span,.box:hover{background:#ffb7d2}
+#skip{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:bold 14px monospace;letter-spacing:2px}
+#doll{position:fixed;bottom:16px;right:18px;width:90px;z-index:5000;animation:bob 2.5s steps(5) infinite;filter:drop-shadow(0 4px 0 #65447533)}
+#doll span{display:block;font-size:12px;padding:4px;background:white}
+@keyframes bob{50%{transform:translateY(-6px)}}
+aside{position:fixed;bottom:145px;right:20px;width:min(350px,92vw);z-index:5001;padding:18px;max-height:65svh;overflow:auto;text-align:left}
+#close{float:right;font-size:22px}article{margin:14px 0;font-size:14px;line-height:1.7;font-weight:500}
+article a{display:block;color:#99385c;text-decoration:underline}
+#quick button{background:#ffdeec;margin:3px;padding:5px 8px;font-size:13px;border-radius:5px}
+form{display:flex;gap:8px;margin-top:12px}input{width:0;flex:1;cursor:text;box-shadow:none;padding:8px;font-size:16px}form button{font-size:22px}
+@media(max-width:760px){section{min-height:680px}header{font-size:11px;letter-spacing:0}header b{font-size:15px}h1{top:14%;font-size:8.3vw;-webkit-text-stroke:4px var(--ink);text-shadow:0 4px var(--ink),0 7px #f891b7}section p{font-size:12px;margin-top:20px}nav{width:98%;bottom:15%;grid-template-columns:repeat(6,1fr);row-gap:3svh}nav:before{content:"";position:absolute;top:calc(min(31vw,18svh) - 9px);left:1%;width:98%;height:10px;background:#ffdcaa;border:2px solid #895667;box-shadow:inset 0 -4px #da946b;z-index:-1}nav a{grid-column:span 2;gap:2px}nav a:nth-child(4){grid-column:2/span 2}nav canvas{width:min(31vw,18svh)}nav span{min-width:0;padding:5px 9px;font-size:12px}#doll{width:62px;right:8px;bottom:10px}#doll span{font-size:10px}aside{bottom:112px;right:4vw}#skip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+${home?'<section><canvas id="sky"></canvas><header><div><b>♥♥♥</b> SUSAN / PORTFOLIO</div><button class="box" id="lang"></button></header><h1></h1><nav></nav><a id="skip" href="#about"></a></section>':''}
+<button id="doll" aria-expanded="false"><span class="box"></span><canvas></canvas></button>
+<aside hidden><button id="close" aria-label="关闭 Close">×</button>✿ SUSAN · GUIDE<article aria-live="polite"></article><div id="quick"></div><form><input maxlength="150" required aria-label="提问 Ask Susan"><button aria-label="发送 Send">➤</button></form></aside>`
+const $=s=>ui.querySelector(s),ink='#462e56'
+function pen(c,w,h){
+ c.width=w;c.height=h;let ctx=c.getContext('2d')
+ return (x,y,a,b,col)=>{ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),a,b)}
+}
+function plant(c,i){
+ const r=pen(c,64,64),[dark,mid,light]=[['#b53261','#ff679b','#ffbdd2'],['#b95326','#ffae25','#fff382'],['#673eab','#ab80ff','#eed4ff'],['#b54536','#ff7859','#ffcf97'],['#98516b','#fff0d3','#fffefa']][i]
+ function oval(x,y,w,h,col){for(let j=-h;j<=h;j++){let k=Math.round(w*Math.sqrt(1-(j/(h+.4))**2));r(x-k,y+j,k*2+1,1,col)}}
+ oval(32,60,21,2,'#698958')
+ function flower(x,y,s){
+ for(let j=0;j<42-y;j++){let a=x+(32-x)*j/(42-y);r(a-1,y+j,3,2,'#304941');r(a,y+j,1,1,'#84bc51')}
+ for(let d of [-1,1])for(let j=0;j<10;j++){let k= Math.min(j,9-j,3);r(x+d*j, y+14-j-k,2,2*k+2,'#2f5947');r(x+d*j,y+14-j-k,1,k+1,'#8acf57')}
+ if(i===0||i===3){
+ for(let j=-s;j<=s;j++){let h=s+Math.round(Math.sqrt(s*s-j*j));let t=y-s+((j+s)%5<2?0:2);r(x+j,t,1,y+h-s+2-t,ink);if(Math.abs(j)<s)r(x+j,t+1,1,y+h-s-t,j<0?mid:dark)}
+ r(x-s+2,y-s+3,2,s,light);r(x-1,y,3,3,mid)
+ }else{
+ let n=i===1?10:6
+ for(let col of [ink,dark,mid])for(let k=0;k<n;k++){
+ let t=k*Math.PI*2/n,a=x+Math.cos(t)*s*.66,b=y+Math.sin(t)*s*.66,q=Math.ceil(s*.43)+(col===ink?1:0)
+ oval(a,b-(col===mid?1:0),q,q,col);if(col===mid)r(a-1,b-2,2,2,light)}
+ oval(x,y,Math.ceil(s*.44),Math.ceil(s*.44),ink);oval(x,y,Math.ceil(s*.44)-1,Math.ceil(s*.44)-1,i===1?'#a05232':'#ffbe30');r(x-1,y-2,2,2,'#fff69b')
+ }}
+ ;[[[31,13,7],[17,23,6],[45,21,6]],[[33,15,11],[16,29,6],[48,30,5]],[[16,21,6],[45,17,7],[30,12,7],[32,28,8]],[[22,15,5],[40,11,5],[13,27,5],[33,24,6],[49,24,5]],[[31,12,7],[16,24,7],[46,25,7],[30,30,5]]][i].forEach(f=>flower(...f))
+ const pot=['#ff98b7','#f58d5b','#95bafa','#ffe28d','#be96ef'][i]
+ for(let j=0;j<21;j++){let w=j<6?17:15-Math.floor(j/5);r(32-w,39+j,w*2,1,ink);if(j!==0&&j!==5&&j<19){r(34-w,39+j,w*2-4,1,pot);r(36-w,39+j,2,1,'#fff4d2');r(27+w,39+j,3,1,'#b65a7955')}}
+ r(28,49,3,3,ink);r(33,49,3,3,ink);r(29,51,6,2,ink);r(31,53,2,2,ink)
+}
+function scene(){
+ let c=$('#sky'),w=Math.ceil(c.clientWidth/4),h=Math.ceil(c.clientHeight/4),r=pen(c,w,h),seed=32,rand=()=> (seed=seed*16807%2147483647)/2147483647
+ for(let j=0;j<11;j++){let x=rand()*w,y=rand()*h*.55;if(x>w*.18&&x<w*.82&&y<h*.4)continue
+ for(let k=0;k<2;k++)for(let t=-22;t<=22;t++){let a=Math.round(Math.max(0,Math.sqrt(Math.max(0,110-t*t))+2,Math.sqrt(Math.max(0,49-(t-10)**2))+1,Math.sqrt(Math.max(0,36-(t+10)**2)))-Math.max(0,Math.abs(t)-16)*.45);r(x+t,y-a+k,1,a+3-k*3,k?'#fffdfc':'#c0b8f5')}}
+ for(let x=0;x<w;x++){let y=h*.65+6*Math.sin(x*.07)+3*Math.sin(x*.16);r(x,y,1,h,'#88bc92');r(x,y+2,1,h,'#b8e6a2')}
+ for(let x=0;x<w;x+=11){let y=h*.71;r(x,y,7,20,'#fff2cd');r(x+2,y-2,3,2,'#fff2cd');r(x,y+5,11,3,'#fff2cd')}
+ r(0,h*.76,w,h,'#80bd81');r(0,h*.78,w,h,'#b3df88')
+ for(let j=0;j<w*.8;j++){let x=rand()*w,y=(.78+rand()*.22)*h;r(x,y,2,1,'#8cc772');if(j%6===0){r(x,y-2,3,1,'#fff');r(x+1,y-3,1,3,'#fff');r(x+1,y-2,1,1,'#ffaf33')}}
+ for(let j=0;j<40;j++){let x=rand()*w,y=rand()*h*.59;r(x,y,3,1,'white');r(x+1,y-1,1,3,'white')}
+}
+const r=pen($('#doll canvas'),30,34)
+;['          #######','        ##bbbbbbb##','       #bbbbbbbbbbb#','      #bbhhbbbbbbbbb#','     #bbhbbbbbbbbbppb#','     #bbbbbbbbsbbppyp#','    #bbbbbbbssssbbppb#','    #bbbbbbssssssbbbb#','    #bbbbssssssssssbb#','    #bbbsssssssssssbb#','    #bbbss##ssss##sbb#','    #bbbss#wssss#wsbb#','    #bysrrssssssssrry#','    #bbssssssppssssbb#','    #bbbssssssssssbbb#','    #bbbb########bbbb#','    #bbbbbbssswbbbbbb#  ss','    #bbbbhbwwwbhbbbbb##sss','    #bbbbbhwwwbhbbbbbbbbb#','    #bbbbbhwwwbhbbbbbbbb#','    #bbbbbhwwwbhbbbb####','    #bbbbhwwwwwbhbbb#','    #bbbbhwwwwwbhbbb#','    #ssbbhwwwwwbhbbb#','     ##bbwwwwwwwbbb#','      #bwwgwwwgwwbb#','      #wwgwwwwwgwww#','     #wwwgwwwwwgwwww#','     ################','         #ss#  #ss#','         #ss#  #ss#','        #bbb#  #bbb#','        #####  #####'].forEach((line,y)=>[...line].forEach((k,x)=>{if(k!==' ')r(x,y+1,1,1,{'#':'#30263c',b:'#42384d',h:'#695575',s:'#ffdbbd',w:'#fffdfa',g:'#c6c5ed',p:'#ff6091',y:'#ffdf5c',r:'#ff9c92'}[k])}))
+let en,serial=0
+const say=(zh,eng)=>en?eng:zh
+if(home){
+ home.id='about'
+ home.style.scrollMarginTop='110px'
+ $('#lang').onclick=()=>document.getElementById('lang-toggle').click()
+ addEventListener('resize',scene)
+}
+function render(){
+ en=document.body.classList.contains('lang-en')
+ serial++
+ if(home){
+ $('#lang').textContent=say('EN','中文')
+ $('h1').innerHTML=say('<small>✦ SUSAN’S GARDEN ✦</small>欢迎来到<em>陈可非</em>的花园','<small>✦ WELCOME TO ✦</small><em>Susan’s</em> Garden')+'<p>'+say('点击一盆花，认识我多一点','Pick a flower to explore')+'</p>'
+ $('nav').replaceChildren()
+ ;['#about','Gallery.html','#experience','Resume.html','Contact.html'].forEach((href,i)=>{
+ let a=document.createElement('a');a.href=href;a.innerHTML='<canvas></canvas><span>'+say(['关于我','作品集','成长经历','个人简历','联系我'],['About','Projects','Journey','Résumé','Contact'])[i]+'</span>';plant(a.firstChild,i);$('nav').append(a)})
+ $('#skip').textContent=say('向下探索 ↓','EXPLORE ↓')
+ scene()
+ }
+ $('#doll span').textContent=say('问问可非','Ask me')
+ $('input').placeholder=say('想了解哪个项目？','Ask about a project')
+ $('article').textContent=say('你好！我是可非的像素向导。想看品牌策划、AI 短片，还是了解我的经历？','Hi! I’m Susan’s pixel guide. Ask me about campaigns, AI films or internships.')
+ $('#quick').replaceChildren()
+ for(let q of say(['品牌策划','AI 短片','实习经历','联系我'],['Brand strategy','AI film','Internships','Contact'])){
+ let b=document.createElement('button');b.textContent=q;b.onclick=()=>answer(q);$('#quick').append(b)}
+}
+function toggle(open){$('aside').hidden=!open;$('#doll').setAttribute('aria-expanded',open);if(open)$('input').focus();else $('#doll').focus()}
+$('#doll').onclick=()=>toggle($('aside').hidden)
+$('#close').onclick=()=>toggle(false)
+ui.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+$('form').onsubmit=e=>{e.preventDefault();answer($('input').value.trim());$('input').value=''}
+async function answer(q){
+ const ticket=++serial,d=translations[en?'en':'zh'],out=$('article')
+ const topics=[
+ [/联系|邮箱|合作|email|contact|hire/i,say('可以在联系页找到邮箱和社交主页。','Find email and social links on the contact page.'),'Contact.html'],
+ [/短片|动画|绽放|ai\b|film|bloom|视频/i,d['p3.desc'],'Gallery.html#ai-anime'],
+ [/ssense|电商|交互|界面|ux|ui/i,d['p4.desc'],'Gallery.html#ssense'],
+ [/宿舍|dorm|校园|增长/i,d['p2.desc'],'Gallery.html'],
+ [/香|品牌|策划|欧莱雅|margiela|brand|marketing/i,d['p1.desc'],'Gallery.html#margiela'],
+ ...['iqiyi','gp','kk'].map((k,i)=>[[/爱奇艺|iqiyi/i,/goldpulse/i,/快看|kuaikan/i][i],d[k+'.name']+' · '+d[k+'.role']+'。'+d[k+'.b1'],'Resume.html']),
+ [/经历|履历|简历|实习|工作|intern|experience|resume/i,['iqiyi','gp','kk'].map(k=>d[k+'.name']+' · '+d[k+'.role']).join(' / '),'Resume.html'],
+ [/项目|作品|推荐|project|portfolio/i,[1,2,3,4].map(i=>d['p'+i+'.title']).join(' / '),'Gallery.html'],
+ [/你好|谁|学校|大学|专业|学历|介绍|教育|susan|about|study|education|hello|who/i,d['home.hero_bio'],'index.html#about']]
+ const clean=t=>t.replace(/<[^>]*>/g,'')
+ const match=topics.find(t=>t[0].test(q))
+ function show(t,url){if(ticket!==serial)return;out.textContent=clean(t);if(url){let a=document.createElement('a');a.href=url;a.textContent=say('查看详情 ↗','Explore ↗');out.append(a)}}
+ if(match)return show(match[1],match[2])
+ show(say('我只了解作品集里的内容。试试问「有哪些项目」或「学了什么专业」？','Try asking about projects, education or internships.'))
+ if(!q||!window.LanguageModel)return
+ let model
+ try{
+ const opts={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]}
+ if(await LanguageModel.availability(opts)!=='available')return
+ model=await LanguageModel.create(opts)
+ const result=await model.prompt('Match the question to one portfolio topic. Return only its number or -1 if unrelated. '+topics.map((t,i)=>i+' '+clean(t[1])).join('\n')+'\nQuestion: '+q)
+ const chosen=topics[result.trim()];if(chosen)show(chosen[1],chosen[2])
+ }catch{}finally{model?.destroy()}
+}
+render()
+if(home && location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
+new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['class']})
+})()
