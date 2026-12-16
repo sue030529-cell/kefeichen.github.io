@@ -94,3 +94,65 @@ body{background:linear-gradient(90deg,#bc9cd326 1px,transparent 1px) 0 0/24px 24
 .site-header .brand-subtitle,.resume-sidebar [data-i18n="resume.sidebar_title"],.contact-info-card [data-i18n="contact.card_role"]{display:none!important}
 .contact-info-card h2{margin-bottom:0!important}
 .resume-sidebar .sidebar-intro{margin-top:14px}
+
+/* Compact phone navigation and type scale */
+@media(max-width:840px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .site-header .nav-container{position:relative;display:block;padding:9px 14px 11px}
+ .site-header .brand-logo{display:inline-flex;align-items:flex-start;min-height:36px;justify-content:center}
+ .site-header .brand-name,.site-header .brand-name .brand-script{font-size:18px;line-height:1.25;letter-spacing:.02em;gap:4px;text-shadow:1px 2px #ffb5d3}
+ .site-header .site-nav{width:100%;display:grid;grid-template-columns:.78fr 1.25fr 1fr 1.08fr;gap:5px;margin-top:6px}
+ .site-header .site-nav .lang-toggle-btn{position:absolute;top:10px;right:15px;min-height:32px;padding:3px 9px;min-width:58px;font-size:12px;line-height:1.2;margin:0}
+ .site-header .site-nav .nav-link{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:38px;padding:0 1px;margin:0;font:700 clamp(12px,3.35vw,14px)/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+ .site-header .site-nav .nav-cta,.site-header .site-nav .lang-toggle-btn{box-shadow:2px 2px var(--ink)!important}
+ .site-header .site-nav .nav-link:after{display:none}
+ .subpage-hero{padding:24px 12px 22px;margin-bottom:24px}
+ .subpage-hero .container{padding:0 4px}
+ .subpage-hero .subpage-title,.subpage-hero .subpage-title span{font-size:clamp(20px,5.65vw,26px);line-height:1.4;letter-spacing:0;text-shadow:1px 2px #ffbad8}
+ .subpage-hero .subpage-title{margin:12px 0 8px;text-wrap:balance}
+ .pixel-flower{width:1.22em;height:1.22em}
+ .section-title,.resume-section-title,body #channels h2,#findit .fi-panel h3,body #channels #sol-properties h3{font-size:clamp(18px,5vw,22px);line-height:1.4;letter-spacing:0;text-wrap:balance}
+ .section-header .section-tag,.subpage-hero .subpage-tag,#channels .section-tag,#findit .section-tag,.card-media-badge{display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;padding:5px 9px;font:700 11px/1.45 var(--font-mono);letter-spacing:.03em;text-align:center;white-space:normal}
+ .card-media-badge{max-width:calc(100% - 30px);top:12px;left:12px}
+ .section{padding-block:30px}
+ .section-header{margin-bottom:20px}
+ .subpage-desc,.section-desc,.sidebar-intro,.card-desc,.timeline-desc,.exp-bullet-item,.timeline-institution,.contact-form-card>p,#channels p,#broadcasts a,#findit p,.studio .hello p,.studio .console p{font-size:14px!important;line-height:1.7!important;letter-spacing:0}
+ .subpage-desc,.section-desc{max-width:38em;margin-inline:auto;text-wrap:pretty}
+ .card-title,.timeline-title,.sidebar-card h3,.contact-info-card h2,.contact-form-card h2,#ai-anime h3,#ssense h3,#print-media h3,#broadcasts b{font-size:18px!important;line-height:1.45!important;letter-spacing:0}
+ .resume-avatar-frame{max-width:180px;margin-inline:auto}
+ .resume-main,.resume-sidebar,.project-card,.card-body,.card-footer,.contact-name-fields>*{min-width:0}
+ .resume-main{padding:18px 14px}
+ .resume-main .timeline-header{gap:7px}
+ .resume-main .timeline-badge{font:700 12px/1.45 var(--font-mono);padding:5px 8px;letter-spacing:0}
+ .card-tags{display:flex;flex-wrap:wrap;gap:8px}
+ .card-tags .tag-pill,.card-footer .tag-pill{font:600 12px/1.4 system-ui,sans-serif;padding:5px 8px;white-space:normal}
+ .container .btn,.studio .btn,.card-footer a,.contact-form-card .btn{min-height:40px;height:auto;padding:9px 12px!important;max-width:100%;font-size:14px!important;letter-spacing:0;line-height:1.4;white-space:normal;text-align:center;justify-content:center}
+ .contact-grid .form-label,.contact-method-value{font-size:14px}
+ .contact-grid .form-control{font-size:16px;min-width:0;padding:10px}
+ .contact-grid .form-control::placeholder{font-size:13px}
+ .studio .console h2{font-size:20px}
+ .studio .console .inside{padding:14px 5% 0}
+ .studio .pairs{gap:10px;margin:14px 0}
+ .studio .score{font-size:12px}
+ .studio .hello h1{font-size:24px}
+ .home-hero.studio{gap:24px;padding-top:26px}
+ .site-footer .footer-bottom{padding-right:38px;font-size:11px}
+}
+@media(max-width:480px){
+ .card-footer,#iq-links{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px!important}
+ .card-footer>a,#iq-links>a{width:100%;display:flex;align-items:center}
+ .contact-grid .contact-name-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
+ .site-header .nav-container{padding-inline:10px}
+ .site-header .site-nav{gap:3px}
+ .site-header .site-nav .nav-link{font-size:clamp(11px,3.35vw,13px)}
+ .site-header .site-nav .lang-toggle-btn{right:11px}
+}
+@media(max-width:840px){
+ .resume-avatar-frame{height:auto;aspect-ratio:4/5}
+ .resume-sidebar .sidebar-name,.resume-sidebar .sidebar-name span{font-size:22px!important}
+ .card-footer>span.tag-pill{justify-self:start;width:fit-content}
+ .site-header .site-nav .nav-link{min-height:40px}
+ .contact-grid .contact-form-card input,.contact-grid .contact-form-card textarea{font-size:16px!important}
+ body .contact-grid .contact-name-fields .form-control{width:100%}
+ .section-title span,.resume-section-title span{font-size:inherit}
+}
